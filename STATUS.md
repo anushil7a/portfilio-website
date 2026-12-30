@@ -2,15 +2,15 @@
 
 ## Working on now
 
-Check the new portfolio tabs and links on mobile and with a keyboard.
+Review the Mac and phone previews on the redesign branch before publishing.
 
 ## Progress
 
-- [x] Rebuilt the portfolio around a tabbed layout.
-- [x] Updated the résumé links and OutfitGenie video.
-- [x] Published the Cutroom overview, privacy policy and terms.
-- [ ] Test navigation and keyboard focus on each tab.
-- [ ] Verify the résumé download, video playback and Cutroom links on mobile.
+- [x] Added shareable device views, desk interactions and a keyboard-accessible desktop.
+- [x] Updated the work history, four featured projects and searchable terminal skills.
+- [x] Verified navigation, project controls and résumé download at five Chromium viewport sizes.
+- [x] Checked the risk demo video and kept the published Cutroom overview, privacy policy and terms available.
+- [ ] Verify the LinkedIn profile manually. Automated requests were blocked.
 
 ## Recent commits
 

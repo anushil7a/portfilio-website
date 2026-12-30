@@ -1,0 +1,89 @@
+"""Run with Python and Playwright (Chromium) while serving the repo on port 4173."""
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+URL = "http://127.0.0.1:4173/"
+
+
+def check(page, width, height):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URL)
+    default = "phone" if width <= 640 and height >= width else "mac"
+    expect(page.locator("body")).to_have_attribute("data-device", default)
+    assert page.locator("header a").count() == 0
+    for device in ("phone", "mac"):
+        page.locator(f"[data-view={device}]").click()
+        assert f"?device={device}" in page.url
+        page.reload()
+        expect(page.locator("body")).to_have_attribute("data-device", device)
+        expect(page.locator(f"[data-view={device}]")).to_have_attribute("aria-pressed", "true")
+        for label in ("LinkedIn", "GitHub"):
+            app = page.locator(f'.dock a[aria-label="{label}"]')
+            expect(app).to_be_visible()
+            assert app.get_attribute("href") == page.locator(f'footer [aria-label="{label}"]').get_attribute("href")
+        assert page.locator(".scene .screen").evaluate(
+            "el => {const b=el.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth && b.bottom<=innerHeight}"
+        )
+    page.locator(f"[data-view={default}]").click()
+    page.locator(".laptop").focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("#about")).to_be_visible()
+    page.locator('.selected a[href="#tailor"]').click()
+    expect(page.locator("#tailor article")).to_be_visible()
+    assert page.locator("#projects details").count() == 4
+    assert not page.locator("#response,#upload,#photos").count()
+    for project in ("cutroom", "atlas", "risk"):
+        page.locator(f"#{project} summary").click()
+        expect(page.locator(f"#{project} article")).to_be_visible()
+        assert page.locator("details[open]").count() == 1
+        if project == "atlas":
+            page.select_option("#period", "April")
+            expect(page.locator("#atlas output")).to_have_text("$770 in April")
+    for amount, score in [(100, 20), (125, 30), (500, 30), (525, 40), (1000, 40), (1025, 50)]:
+        page.locator("#amount").fill(str(amount))
+        expect(page.locator("#risk output")).to_contain_text(f"{score}/100")
+    page.locator("#overnight").check()
+    expect(page.locator("#risk output")).to_have_text("High · 70/100")
+    page.locator("#weekend").check()
+    expect(page.locator("#risk output")).to_have_text("High · 80/100")
+    page.locator('.bar a[href="#work"]').click()
+    expect(page.locator("#work")).to_be_visible()
+    assert page.locator(".impact li").count() == 5
+    page.goto(URL + "#terminal")
+    cmd = page.locator("#command")
+    cmd.fill("skills")
+    cmd.press("Enter")
+    expect(page.locator(".topics")).to_be_visible()
+    for topic in page.locator(".topics button").all():
+        topic.click()
+        key = topic.get_attribute("data-topic")
+        expected = page.locator(f'#stack [data-topic="{key}"] + p').text_content()
+        expect(page.locator("#skill-result")).to_have_text(expected)
+    for text in ("skills databases", "skills db", "skills database"):
+        cmd.fill(text)
+        cmd.press("Enter")
+        expect(page.locator("#skill-result")).to_have_text("SQL, PostgreSQL, MySQL, MongoDB")
+    cmd.fill("clear")
+    cmd.press("Enter")
+    expect(page.locator(".topics")).to_be_hidden()
+    expect(page.locator(".log")).to_be_empty()
+    page.goto(URL + "#contact")
+    with page.expect_download() as download:
+        page.locator("[download]").click()
+    assert download.value.path().read_bytes() == (ROOT / "port.pdf").read_bytes()
+    page.keyboard.press("Escape")
+    expect(page.locator("header")).to_be_visible()
+    assert not errors, errors
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch()
+    for width, height in ((1440, 900), (390, 844), (320, 568), (844, 390), (768, 1024)):
+        tab = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        tab.set_default_timeout(4000)
+        check(tab, width, height)
+        tab.close()
+        print(f"Passed at {width} × {height}", flush=True)
+    browser.close()

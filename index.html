@@ -1,613 +1,549 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anushil Adhikari · Software Quality &amp; Test Engineer</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Anushil Adhikari · Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineering portfolio of Anushil Adhikari in Austin, TX. Vehicle software validation at General Motors, test automation, cloud integrations and release engineering."
+    />
+    <link rel="canonical" href="https://anushiladhikari.com/" />
+    <meta property="og:title" content="Anushil Adhikari · Software Engineer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anushiladhikari.com/" />
+    <meta
+      property="og:description"
+      content="Explore my desk, projects and work on software reliability at General Motors."
+    />
+    <meta property="og:image" content="https://anushiladhikari.com/images/profile.jpg" />
+    <link rel="icon" href="images/desk/mark.svg" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script src="js/site.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="assets" aria-hidden="true">
+      <defs>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="mail" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="m3 6 9 7 9-7" />
+        </symbol>
+        <symbol id="linkedin" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M4 1.5h16A2.5 2.5 0 0 1 22.5 4v16a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 20V4A2.5 2.5 0 0 1 4 1.5M5 9v10h3V9zm1.5-5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9v10h3v-5.5c0-2.7 3.7-2.9 3.7 0V19h3v-6.6c0-4.4-5-4.5-6.7-2.1V9z"
+            fill-rule="evenodd"
+          />
+        </symbol>
+        <symbol id="github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.5-4.1-1.5-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.4-.5-1.6.2-3.2 0 0 1-.3 3.4 1.2 1.8-.5 3.8-.5 5.7 0 2.4-1.5 3.4-1.2 3.4-1.2.7 1.6.3 2.8.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.2.9 2.4v3.4c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .8"
+          />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-7-7h16" /></symbol>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 7 0 0 1 16 0" />
+        </symbol>
+        <symbol id="folder" viewBox="0 0 24 24">
+          <path d="M2 18V6q0-2 2-2h6l3 3h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z" />
+        </symbol>
+        <symbol id="bag" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path d="M8 7V4h8v3M2 12q10 4 20 0m-10 0v3" />
+        </symbol>
+        <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></symbol>
+        <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h4" /></symbol>
+        <symbol id="wifi" viewBox="0 0 24 24">
+          <path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-4 8 0M12 20h.1" stroke-width="3" />
+        </symbol>
+        <symbol id="battery" viewBox="0 0 32 16">
+          <rect x="1" y="1" width="26" height="14" rx="3" />
+          <path d="M30 6v4" />
+          <rect x="4" y="4" width="19" height="8" rx="1" fill="currentColor" stroke="none" />
+        </symbol>
+      </defs>
+    </svg>
 
-<meta name="description" content="Anushil Adhikari is a Software Quality and Test Engineer at General Motors in Austin, TX, automating validation for over-the-air vehicle software updates. Previously Fannie Mae, Freddie Mac, and Uber.">
-<meta name="author" content="Anushil Adhikari">
-<link rel="canonical" href="https://anushiladhikari.com/">
+    <!-- Wallpaper: Machhapuchhre by Bikalpa Pokhrel, https://unsplash.com/photos/vZ6MeF0pfzI -->
+    <div class="landing">
+      <header>
+        <div class="brand"><img src="images/desk/mark.svg" alt="" />Anushil Adhikari</div>
+        <div class="devices" role="group" aria-label="Preview device">
+          <button data-view="mac" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M1 20h22" /></svg
+            >Mac
+          </button>
+          <button data-view="phone" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="3" />
+              <path d="M11 18.5h2" /></svg
+            >Phone
+          </button>
+        </div>
+      </header>
 
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://anushiladhikari.com/">
-<meta property="og:title" content="Anushil Adhikari, Software Quality &amp; Test Engineer">
-<meta property="og:description" content="I build backend and cloud systems. And the automation that proves they work. Currently at General Motors. Previously Fannie Mae, Freddie Mac, and Uber.">
-<meta property="og:image" content="https://anushiladhikari.com/images/profile.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0D10'/%3E%3Cpath d='M6 20h5l3-9 4 13 3-7h5' fill='none' stroke='%23F2A93B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css">
-
-<!-- Tabs engage only when JS can drive them; without it every panel stays visible. -->
-<script>document.documentElement.className += " js";</script>
-</head>
-
-<body>
-
-<!-- Warm light that follows the pointer. -->
-<div class="glow" aria-hidden="true"></div>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<!-- ============================================================
-     Top bar
-     ============================================================ -->
-<header class="topbar">
-  <div class="topbar__inner">
-    <a class="brand" href="#now">
-      <svg class="brand__mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
-        <path d="M2 16h5l3-9 4 15 3-9h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="brand__name">Anushil Adhikari</span>
-    </a>
-
-    <div class="topbar__actions">
-      <a class="btn btn--ghost" href="mailto:anushil7a@gmail.com">Email</a>
-      <a class="btn btn--solid" href="port.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
-    </div>
-  </div>
-</header>
-
-<!-- ============================================================
-     Tab bar
-     ============================================================ -->
-<nav class="tabs" aria-label="Sections">
-  <div class="tabs__inner" id="tablist">
-    <a class="tab" href="#now"       id="tab-now"><span class="tab__idx">01</span><span class="tab__name">Now</span></a>
-    <a class="tab" href="#work"      id="tab-work"><span class="tab__idx">02</span><span class="tab__name">Work</span></a>
-    <a class="tab" href="#projects"  id="tab-projects"><span class="tab__idx">03</span><span class="tab__name">Projects</span></a>
-    <a class="tab" href="#stack"     id="tab-stack"><span class="tab__idx">04</span><span class="tab__name">Stack</span></a>
-    <a class="tab" href="#education" id="tab-education"><span class="tab__idx">05</span><span class="tab__name">Education</span></a>
-    <a class="tab" href="#contact"   id="tab-contact"><span class="tab__idx">06</span><span class="tab__name">Contact</span></a>
-    <span class="tabs__head" id="tabsHead" aria-hidden="true"></span>
-  </div>
-</nav>
-
-<main id="main">
-
-<!-- ============================================================
-     01 · Now
-     ============================================================ -->
-<section class="panel" id="now" aria-labelledby="tab-now">
-  <div class="shell">
-
-    <p class="eyebrow"><span class="eyebrow__idx">01</span> Now &middot; Austin, TX</p>
-
-    <div class="now">
-      <div class="now__main">
-        <h1 class="now__title">
-          I build backend and cloud systems. And the automation that <em>proves</em> they work.
-        </h1>
-
-        <p class="now__lede">
-          Software Quality &amp; Test Engineer at General Motors, automating validation for
-          over-the-air vehicle software updates. Previously Fannie Mae, Freddie Mac, and Uber.
-        </p>
-
-        <dl class="status">
-          <div class="status__row">
-            <dt>Currently</dt>
-            <dd>Software Quality &amp; Test Engineer, General Motors <span class="status__sep">·</span> Austin, TX</dd>
+      <div class="scene" aria-label="Anushil’s desk" role="main">
+        <div class="studio" aria-hidden="true">
+          <i class="mac-art"></i><i class="camera-art"></i><i class="cup-art"></i><i class="duck-art"></i>
+        </div>
+        <a class="hot laptop" href="#about" aria-label="Open Anushil’s portfolio"></a>
+        <a class="hot camera" href="#cutroom" aria-label="Explore Cutroom"></a>
+        <a class="hot mug" href="#contact" aria-label="Get in touch"></a>
+        <a class="hot duck" href="#terminal" aria-label="Open terminal"></a>
+        <a class="hint" href="#about"
+          >Click to explore
+          <svg viewBox="0 0 140 76"><path d="M133 9C102 81 75 45 89 35S102 86 5 50m17-5L5 50l11 16" /></svg>
+        </a>
+        <div class="screen">
+          <div class="bar" role="navigation" aria-label="Desktop menu">
+            <a href="#home" aria-label="Return to desk"
+              ><svg><use href="#back" /></svg> Desk</a
+            >
+            <a href="#about">About</a><a href="#projects">Projects</a><a href="#work">Experience</a>
+            <a href="port.pdf" target="_blank" rel="noopener">Résumé</a>
+            <span class="system"
+              ><svg><use href="#wifi" /></svg><svg><use href="#battery" /></svg><time></time
+            ></span>
           </div>
-          <div class="status__row">
-            <dt>Open to</dt>
-            <dd class="status__tags">
-              <span>Solutions Engineering</span>
-              <span>Site Reliability</span>
-              <span>Cloud Support</span>
-              <span>Software Engineering</span>
-              <span>Full Stack</span>
-            </dd>
+          <div class="identity">
+            <h1>Anushil Adhikari</h1>
+            <p>Software Engineer</p>
           </div>
-          <div class="status__row">
-            <dt>Certified</dt>
-            <dd>AWS Solutions Architect <span class="status__sep">·</span> AWS Cloud Practitioner</dd>
+          <div class="shortcuts" role="navigation" aria-label="Desktop folders">
+            <a href="#projects"><i class="directory"></i>Projects</a>
+            <a href="#stack"><i class="directory"></i>Skills</a>
           </div>
-        </dl>
+          <nav class="dock" aria-label="Applications">
+            <a href="#about" aria-label="About"
+              ><i class="finder"
+                ><svg viewBox="0 0 64 64">
+                  <path d="M0 0h39q-10 17-11 36h10q0 16 6 28H0" fill="#37a3ff" stroke="none" />
+                  <path d="M16 16v9m31-9v9M10 40q22 18 44 0" stroke-width="3.5" stroke="#12233b" /></svg></i
+            ></a>
+            <a href="#projects" aria-label="Projects"><i class="directory"></i></a>
+            <a href="#work" aria-label="Experience"><i class="notes"></i></a>
+            <a href="#terminal" aria-label="Terminal"
+              ><i class="shell"
+                ><svg viewBox="0 0 64 64"><path d="m12 14 12 12-12 12m18 1h16" stroke-width="4" /></svg></i
+            ></a>
+            <a href="#contact" aria-label="Contact"
+              ><i class="envelope"
+                ><svg viewBox="0 0 64 64">
+                  <rect x="6" y="13" width="52" height="38" rx="5" fill="white" stroke="none" />
+                  <path d="m6 15 26 21 26-21" stroke="#2586ef" stroke-width="3" /></svg></i
+            ></a>
+            <a href="https://github.com/anushil7a" aria-label="GitHub" target="_blank" rel="noopener"
+              ><i class="git"
+                ><svg><use href="#github" /></svg></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/anushil-adhikari/"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              ><i class="linkedin"
+                ><svg><use href="#linkedin" /></svg></i
+            ></a>
+          </nav>
+        </div>
       </div>
 
-      <aside class="now__aside">
-        <figure class="portrait">
-          <img src="images/profile.jpg" width="675" height="900" alt="Anushil Adhikari" decoding="async">
-          <figcaption>Anushil Adhikari <span>Austin, TX</span></figcaption>
-        </figure>
-        <div class="bio">
-          <p class="bio__label">Off the clock</p>
-          <p>
-            I am usually somewhere with bad cell service, hiking remote mountain trails and
-            collecting stamps in a passport that is running out of pages. When I am home I teach
-            kids to code and work through math with them, which is still the fastest way I have
-            found to learn whether I actually understand something.
-          </p>
+      <footer>
+        <div class="location">
+          <svg><use href="#clock" /></svg> Austin, TX <time></time>
         </div>
+        <div class="social">
+          <a href="https://github.com/anushil7a" aria-label="GitHub" target="_blank" rel="noopener"
+            ><svg><use href="#github" /></svg
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/anushil-adhikari/"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#linkedin" /></svg
+          ></a>
+          <a href="mailto:anushil7a@gmail.com" aria-label="Email"
+            ><svg><use href="#mail" /></svg
+          ></a>
+        </div>
+      </footer>
+    </div>
+
+    <main class="window" aria-label="Portfolio browser">
+      <div class="titlebar">
+        <div class="lights">
+          <a href="#home" aria-label="Close and return to desk" title="Return to desk">×</a>
+          <a href="#desktop" aria-label="Minimize" title="Minimize">−</a>
+          <button aria-label="Maximize" title="Maximize">+</button>
+        </div>
+        <strong></strong>
+        <button class="toggle" aria-expanded="false" aria-label="Show sections">
+          <svg><use href="#menu" /></svg>
+        </button>
+      </div>
+      <aside>
+        <nav aria-label="Sections">
+          <a href="#about"
+            ><svg><use href="#user" /></svg>About me</a
+          >
+          <a href="#projects"
+            ><svg><use href="#folder" /></svg>Projects</a
+          >
+          <a href="#work"
+            ><svg><use href="#bag" /></svg>Experience</a
+          >
+          <a href="#stack"
+            ><svg><use href="#code" /></svg>Skills</a
+          >
+          <a href="#education"
+            ><svg><use href="#file" /></svg>Education</a
+          >
+          <a href="#contact"
+            ><svg><use href="#mail" /></svg>Contact</a
+          >
+        </nav>
+        <a href="port.pdf" target="_blank" rel="noopener"
+          >Résumé <svg><use href="#external" /></svg
+        ></a>
+        <a href="#home"
+          ><svg><use href="#back" /></svg>Back to desk</a
+        >
       </aside>
-    </div>
-
-    <div class="marks">
-      <p class="marks__label">Shipped for</p>
-      <ul class="marks__list">
-        <li>General Motors</li>
-        <li>Fannie Mae</li>
-        <li>Freddie Mac</li>
-        <li>Uber</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     02 · Work
-     ============================================================ -->
-<section class="panel" id="work" aria-labelledby="tab-work">
-  <div class="shell">
-
-    <header class="panel__head">
-      <p class="eyebrow"><span class="eyebrow__idx">02</span> Work</p>
-      <h2 class="panel__title">Seven roles, reverse chronological.</h2>
-    </header>
-
-    <article class="role role--lead">
-      <div class="role__top">
-        <div>
-          <h3 class="role__org"><span class="role__pulse" aria-hidden="true"></span>General Motors</h3>
-          <p class="role__title">Software Quality &amp; Test Engineer</p>
-        </div>
-        <div class="role__when">
-          <p class="role__date">Mar 2026 – Present</p>
-          <p class="role__place">Austin, TX</p>
-        </div>
-      </div>
-
-      <ul class="role__points">
-        <li>Lead test automation for GM's over-the-air update pipeline. Defect detection up <strong>~30%</strong>.</li>
-        <li>Jenkins CI/CD pipelines wired to Git. Regression cycles down <strong>~35%</strong>.</li>
-        <li>Nightly runs trigger on every repo change, replacing manual execution.</li>
-        <li>Built a framework that proves coverage from parsed CAN, OTA, IPC, and VCU logs.</li>
-      </ul>
-
-      <ul class="chips chips--sm">
-        <li>Python</li><li>Robot Framework</li><li>Jenkins</li><li>CI/CD</li><li>Git</li>
-      </ul>
-    </article>
-
-    <div class="role-grid">
-
-      <article class="role">
-        <p class="role__date">Oct 2025 – Dec 2025</p>
-        <h3 class="role__org">BizArch Solutions</h3>
-        <p class="role__title">AI Engineer Intern</p>
-        <ul class="role__points">
-          <li>Reusable RAG pipeline with FAISS. Caching cut redundant LLM calls <strong>60%</strong>.</li>
-          <li>Backend pipeline handling <strong>100+ support cases</strong> per cycle from S3.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>Python</li><li>FAISS</li><li>RAG</li><li>AWS S3</li></ul>
-      </article>
-
-      <article class="role">
-        <p class="role__date">Jun 2025 – Aug 2025</p>
-        <h3 class="role__org">Fannie Mae</h3>
-        <p class="role__title">Full Stack Engineer Intern</p>
-        <ul class="role__points">
-          <li>Angular and TypeScript analytics dashboard. Turnaround down <strong>30%</strong>.</li>
-          <li>Karate, JUnit, and Spring Boot suites on Gradle CI. Regressions down <strong>~40%</strong>.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>Angular</li><li>TypeScript</li><li>PostgreSQL</li><li>Spring Boot</li></ul>
-      </article>
-
-      <article class="role">
-        <p class="role__date">Sep 2024 – Dec 2024</p>
-        <h3 class="role__org">Colvin Run</h3>
-        <p class="role__title">AI Engineer Intern</p>
-        <ul class="role__points">
-          <li>TensorFlow and PyTorch platform for supply chain security. Counterfeit identification <strong>15%</strong> faster.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>TensorFlow</li><li>PyTorch</li><li>Python</li></ul>
-      </article>
-
-      <article class="role">
-        <p class="role__date">May 2024 – Aug 2024</p>
-        <h3 class="role__org">Freddie Mac</h3>
-        <p class="role__title">Software Engineer Intern</p>
-        <ul class="role__points">
-          <li>Backend throughput up <strong>30%</strong> via SQL, REST, indexing, and caching.</li>
-          <li>Database load down <strong>50%</strong>, stabilizing Spark reporting pipelines.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>Python</li><li>SQL</li><li>REST</li><li>Spark</li></ul>
-      </article>
-
-      <article class="role">
-        <p class="role__date">Jan 2024 – May 2024</p>
-        <h3 class="role__org">Solvitur Systems</h3>
-        <p class="role__title">Cyber Security Intern</p>
-        <ul class="role__points">
-          <li>End to end testing, agile QA, static code analysis, and penetration testing.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>Static analysis</li><li>Pen testing</li><li>Agile QA</li></ul>
-      </article>
-
-      <article class="role">
-        <p class="role__date">Jan 2023 – Aug 2023</p>
-        <h3 class="role__org">Uber</h3>
-        <p class="role__title">Fellowship</p>
-        <ul class="role__points">
-          <li>SQL predictive pricing models. Forecast accuracy up <strong>15%</strong>, margins up <strong>10%</strong>.</li>
-        </ul>
-        <ul class="chips chips--sm"><li>SQL</li><li>Data pipelines</li><li>Forecasting</li></ul>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     03 · Projects (drag or swipe, no stepper)
-     ============================================================ -->
-<section class="panel" id="projects" aria-labelledby="tab-projects">
-  <div class="shell">
-
-    <header class="panel__head">
-      <p class="eyebrow"><span class="eyebrow__idx">03</span> Projects</p>
-      <h2 class="panel__title">Four things I built end to end.</h2>
-    </header>
-
-    <div class="rail__jump" id="railJump">
-      <button class="jump" type="button" data-go="0">OutfitGenie</button>
-      <button class="jump" type="button" data-go="1">FinTech Risk Analyzer</button>
-      <button class="jump" type="button" data-go="2">getSense AI</button>
-      <button class="jump" type="button" data-go="3">NomNote</button>
-    </div>
-
-    <div class="rail" id="rail" tabindex="0" aria-label="Projects. Drag, swipe, or use the arrow keys.">
-
-      <!-- OutfitGenie -->
-      <article class="slide">
-        <figure class="slide__media">
-          <video controls preload="none" poster="images/outfit.png" playsinline aria-label="OutfitGenie demo video">
-            <source src="images/outfitVid.mp4" type="video/mp4">
-            Your browser doesn't support embedded video. <a href="images/outfitVid.mp4">Download the demo</a>.
-          </video>
-        </figure>
-
-        <div class="slide__text">
-          <p class="slide__kind">Full stack &middot; Applied AI</p>
-          <h3 class="slide__name">OutfitGenie</h3>
-          <p class="slide__summary">Turns your actual closet into outfit recommendations.</p>
-
-          <dl class="pao">
-            <div><dt>Problem</dt><dd>People own more clothes than they can track, so "what do I wear" gets decided on incomplete information.</dd></div>
-            <div><dt>Approach</dt><dd>Catalog the wardrobe from photos, describe items with OpenAI Vision, pair a recommendation engine with a stylist chat.</dd></div>
-            <div><dt>Outcome</dt><dd><strong>350+ users</strong>, <strong>5,000+ generations</strong>, <strong>~85% positive</strong>. Latency down <strong>~25%</strong> under load.</dd></div>
-          </dl>
-
-          <ul class="chips"><li>React</li><li>Flask</li><li>PostgreSQL</li><li>OpenAI Vision</li></ul>
-          <p class="slide__links">
-            <a class="link-arrow" href="https://github.com/anushil7a/OutfitGenie" target="_blank" rel="noopener noreferrer">View repository<span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <!-- FinTech Risk Analyzer -->
-      <article class="slide">
-        <figure class="slide__media">
-          <video controls preload="none" poster="images/risk.png" playsinline aria-label="FinTech Risk Analyzer demo video">
-            <source src="images/Risk.mp4" type="video/mp4">
-            Your browser doesn't support embedded video. <a href="images/Risk.mp4">Download the demo</a>.
-          </video>
-        </figure>
-
-        <div class="slide__text">
-          <p class="slide__kind">Machine learning &middot; Fraud</p>
-          <h3 class="slide__name">FinTech Risk Analyzer</h3>
-          <p class="slide__summary">Fraud detection that explains itself.</p>
-
-          <dl class="pao">
-            <div><dt>Problem</dt><dd>Fraud signal lives between transactions, across merchant, device, and geography, not in any single row.</dd></div>
-            <div><dt>Approach</dt><dd>ML scoring plus a rule layer, with a plain language explanation attached to every flag.</dd></div>
-            <div><dt>Outcome</dt><dd>A dashboard that ranks transactions by risk and shows its reasoning, so it stays auditable.</dd></div>
-          </dl>
-
-          <ul class="chips"><li>Python</li><li>Machine learning</li><li>Rule engine</li><li>Dashboard</li></ul>
-          <p class="slide__links">
-            <a class="link-arrow" href="https://github.com/anushil7a/FinTech-Risk-Analyzer" target="_blank" rel="noopener noreferrer">View repository<span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <!-- getSense AI -->
-      <article class="slide">
-        <figure class="slide__media slide__media--panel">
-          <ul class="readout">
-            <li><span class="readout__key">Users</span><span class="readout__val" data-count="150" data-suffix="+">150+</span></li>
-            <li><span class="readout__key">Categorization accuracy</span><span class="readout__val" data-count="90" data-prefix="~" data-suffix="%">~90%</span></li>
-            <li><span class="readout__key">Manual entry</span><span class="readout__val" data-count="50" data-prefix="−" data-suffix="%">−50%</span></li>
-            <li><span class="readout__key">Retrieval time</span><span class="readout__val" data-count="35" data-prefix="−" data-suffix="%">−35%</span></li>
-          </ul>
-        </figure>
-
-        <div class="slide__text">
-          <p class="slide__kind">Android &middot; On-device ML</p>
-          <h3 class="slide__name">getSense AI</h3>
-          <p class="slide__summary">A budgeting app that stops asking you to type in receipts.</p>
-
-          <dl class="pao">
-            <div><dt>Problem</dt><dd>Budgeting apps fail for a behavioral reason: manual entry is tedious enough that people quietly stop.</dd></div>
-            <div><dt>Approach</dt><dd>Reads receipts with OCR, categorizes with an ML classifier, and searches your history in plain language.</dd></div>
-            <div><dt>Outcome</dt><dd><strong>150+ users</strong> at <strong>~90% accuracy</strong>, halving manual entry.</dd></div>
-          </dl>
-
-          <ul class="chips"><li>Java</li><li>Room DB</li><li>OCR</li><li>ML classification</li></ul>
-        </div>
-      </article>
-
-      <!-- NomNote -->
-      <article class="slide">
-        <figure class="slide__media">
-          <video controls preload="none" poster="images/NomTrackerPic.png" playsinline aria-label="NomNote demo video">
-            <source src="images/NomFood.mp4" type="video/mp4">
-            Your browser doesn't support embedded video. <a href="images/NomFood.mp4">Download the demo</a>.
-          </video>
-        </figure>
-
-        <div class="slide__text">
-          <p class="slide__kind">Full stack &middot; Maps</p>
-          <h3 class="slide__name">NomNote</h3>
-          <p class="slide__summary">A food journal for what was worth going back for.</p>
-
-          <dl class="pao">
-            <div><dt>Problem</dt><dd>Meal notes scatter across camera rolls and group chats.</dd></div>
-            <div><dt>Approach</dt><dd>One record per meal, with rating, notes, and photos tied to real places through Google Maps.</dd></div>
-            <div><dt>Outcome</dt><dd>A searchable, location aware history of your own taste.</dd></div>
-          </dl>
-
-          <ul class="chips"><li>React</li><li>Node.js</li><li>MySQL</li><li>Google Maps</li></ul>
-          <p class="slide__links">
-            <a class="link-arrow" href="https://github.com/anushil7a/NomNote" target="_blank" rel="noopener noreferrer">View repository<span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="rail__progress" aria-hidden="true"><span id="railProgress"></span></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     04 · Stack
-     ============================================================ -->
-<section class="panel" id="stack" aria-labelledby="tab-stack">
-  <div class="shell">
-
-    <header class="panel__head">
-      <p class="eyebrow"><span class="eyebrow__idx">04</span> Stack</p>
-      <h2 class="panel__title">What I work in.</h2>
-    </header>
-
-    <p class="probe" id="stackProbe" aria-hidden="true">
-      <span class="probe__idle">Point at anything below to see where I have used it.</span>
-      <span class="probe__out"><span class="probe__name"></span><span class="probe__where"></span></span>
-    </p>
-
-    <div class="stack">
-      <section class="stack__group">
-        <h3 class="rule-label">Languages</h3>
-        <ul class="chips chips--lg">
-          <li data-where="General Motors, Freddie Mac, BizArch, Colvin Run">Python</li>
-          <li data-where="getSense AI">Java</li>
-          <li data-where="OutfitGenie, NomNote">JavaScript</li>
-          <li data-where="Fannie Mae">TypeScript</li>
-          <li>C / C++</li>
-          <li>Go</li>
-          <li data-where="Every project on this site">HTML / CSS</li>
-        </ul>
-      </section>
-
-      <section class="stack__group">
-        <h3 class="rule-label">Frameworks &amp; Tools</h3>
-        <ul class="chips chips--lg">
-          <li data-where="OutfitGenie, NomNote">React</li>
-          <li data-where="NomNote">Node.js</li>
-          <li data-where="Fannie Mae">Angular</li>
-          <li>Express</li>
-          <li>Next.js</li>
-          <li data-where="Fannie Mae">Spring Boot</li>
-          <li>Django</li>
-          <li data-where="OutfitGenie">Flask</li>
-        </ul>
-      </section>
-
-      <section class="stack__group">
-        <h3 class="rule-label">Cloud &amp; DevOps</h3>
-        <ul class="chips chips--lg">
-          <li data-where="BizArch, plus two AWS certifications">AWS</li>
-          <li>Azure</li>
-          <li>Docker</li>
-          <li>Kubernetes</li>
-          <li data-where="General Motors">Jenkins</li>
-          <li data-where="General Motors, Fannie Mae">CI/CD</li>
-          <li data-where="General Motors">Git</li>
-          <li>Unix</li>
-        </ul>
-      </section>
-
-      <section class="stack__group">
-        <h3 class="rule-label">Data</h3>
-        <ul class="chips chips--lg">
-          <li data-where="Freddie Mac, Uber">SQL</li>
-          <li>NoSQL</li>
-          <li data-where="OutfitGenie, Fannie Mae">PostgreSQL</li>
-          <li>MongoDB</li>
-        </ul>
-      </section>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     05 · Education
-     ============================================================ -->
-<section class="panel" id="education" aria-labelledby="tab-education">
-  <div class="shell">
-
-    <header class="panel__head">
-      <p class="eyebrow"><span class="eyebrow__idx">05</span> Education</p>
-      <h2 class="panel__title">Degree and certifications.</h2>
-    </header>
-
-    <div class="creds">
-
-      <article class="cred is-open">
-        <button class="cred__toggle" type="button" aria-expanded="true" aria-controls="cred-bs">
-          <span class="cred__date">Jul 2022 – Dec 2025</span>
-          <span class="cred__name">Bachelor of Science, Computer Science</span>
-          <span class="cred__org">George Mason University</span>
-          <span class="cred__sign" aria-hidden="true"></span>
-        </button>
-        <div class="cred__detail" id="cred-bs">
-          <ul class="facts">
-            <li><span>Location</span><b>Fairfax, Virginia</b></li>
-            <li><span>Graduated</span><b>December 2025</b></li>
-            <li><span>GPA</span><b>3.8</b></li>
-          </ul>
-          <p class="cred__link">
-            <a class="link-arrow" href="https://www.gmu.edu/" target="_blank" rel="noopener noreferrer">George Mason University<span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <article class="cred">
-        <button class="cred__toggle" type="button" aria-expanded="false" aria-controls="cred-saa">
-          <span class="cred__date">Certification</span>
-          <span class="cred__name">AWS Certified Solutions Architect, Associate</span>
-          <span class="cred__org">Amazon Web Services</span>
-          <span class="cred__sign" aria-hidden="true"></span>
-        </button>
-        <div class="cred__detail" id="cred-saa" hidden>
-          <p class="cred__blurb">The exam covers four domains:</p>
-          <ul class="domains">
-            <li>Design secure architectures</li>
-            <li>Design resilient architectures</li>
-            <li>Design high performing architectures</li>
-            <li>Design cost optimized architectures</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="cred">
-        <button class="cred__toggle" type="button" aria-expanded="false" aria-controls="cred-cp">
-          <span class="cred__date">Jan 2024 – Jan 2027</span>
-          <span class="cred__name">AWS Certified Cloud Practitioner</span>
-          <span class="cred__org">Amazon Web Services</span>
-          <span class="cred__sign" aria-hidden="true"></span>
-        </button>
-        <div class="cred__detail" id="cred-cp" hidden>
-          <ul class="facts">
-            <li><span>Credential ID</span><b>V527YX1DQEV11ZSP</b></li>
-            <li><span>Valid through</span><b>January 2027</b></li>
-          </ul>
-          <div class="validity" data-from="2024-01-01" data-to="2027-01-01">
-            <div class="validity__bar"><span></span></div>
-            <p class="validity__note"></p>
-          </div>
-          <p class="cred__link">
-            <a class="link-arrow" href="https://cp.certmetrics.com/amazon/en/public/verify/credential" target="_blank" rel="noopener noreferrer">Verify credential<span aria-hidden="true">↗</span></a>
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     06 · Contact
-     ============================================================ -->
-<section class="panel" id="contact" aria-labelledby="tab-contact">
-  <div class="shell">
-
-    <header class="panel__head">
-      <p class="eyebrow"><span class="eyebrow__idx">06</span> Contact</p>
-      <h2 class="panel__title">Hiring, or just want to compare notes?</h2>
-    </header>
-
-    <div class="contact">
-
-      <div class="contact__direct">
-        <h3 class="rule-label">Direct</h3>
-        <ul class="contact__links">
-          <li>
-            <a href="mailto:anushil7a@gmail.com">
-              <span class="contact__key">Email</span>
-              <span class="contact__val">anushil7a@gmail.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/anushil-adhikari/" target="_blank" rel="noopener noreferrer">
-              <span class="contact__key">LinkedIn</span>
-              <span class="contact__val">in/anushil-adhikari<span class="contact__ext" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/anushil7a" target="_blank" rel="noopener noreferrer">
-              <span class="contact__key">GitHub</span>
-              <span class="contact__val">@anushil7a<span class="contact__ext" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="port.pdf" target="_blank" rel="noopener noreferrer">
-              <span class="contact__key">Résumé</span>
-              <span class="contact__val">PDF<span class="contact__ext" aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="contact__form-wrap">
-        <h3 class="rule-label">Send a message</h3>
-        <form class="form" id="contactForm" method="POST" action="https://formspree.io/f/mpwanawg" novalidate>
-          <div class="form__pair">
-            <div class="field">
-              <label for="cf-name">Name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2">
-            </div>
-            <div class="field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="_replyto" type="email" autocomplete="email" required>
+      <div class="pages">
+        <section id="about" aria-label="About me">
+          <div class="profile">
+            <img src="images/profile.jpg" alt="Anushil Adhikari on a hike" />
+            <div>
+              <h2>Anushil Adhikari</h2>
+              <p>Software Engineer · Austin, TX</p>
             </div>
           </div>
-          <div class="field">
-            <label for="cf-subject">Subject <span class="field__opt">optional</span></label>
-            <input id="cf-subject" name="_subject" type="text">
+          <p>
+            At General Motors, I build automated tests for over-the-air vehicle updates. My tools turn a
+            night’s worth of vehicle logs into a list of failures engineers can investigate.
+          </p>
+          <p>
+            I also build tools to track my runs and publish videos. Away from my desk, I’m usually out on a
+            trail or teaching kids math and coding.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects">View projects</a><a href="#contact">Get in touch</a>
           </div>
-          <div class="field">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="4" required minlength="10"></textarea>
+          <h3 class="selected-title">Selected projects</h3>
+          <div class="selected"></div>
+        </section>
+
+        <section id="projects" aria-label="Projects">
+          <h2>Projects</h2>
+          <p>Four systems I’ve built and the failures I designed for.</p>
+          <details id="tailor" name="project">
+            <summary>
+              <b class="badge receipt">✓</b
+              ><span>Resume Tailor<small>Browser automation and verification</small></span>
+            </summary>
+            <article>
+              <p>
+                I built a job search tool that reads employer listings, filters them against saved criteria
+                and prepares applications for review.
+              </p>
+              <h3>Preventing duplicate applications</h3>
+              <p>
+                A browser can lose its connection after a form reaches the server. Retrying immediately risks
+                a duplicate. I keep uncertain submissions separate from confirmed ones and hold them for
+                review before another attempt.
+              </p>
+              <p>
+                I use simulated forms and saved job descriptions to test confirmation messages, duplicate
+                listings and changes to application forms without submitting anything live.
+              </p>
+              <small>Python · Playwright · FastAPI · pytest</small>
+            </article>
+          </details>
+          <details id="cutroom" name="project">
+            <summary>
+              <b class="badge film">▶</b
+              ><span>Cutroom<small>Video publishing and release management</small></span>
+            </summary>
+            <article>
+              <p>
+                I built one studio to review clips, schedule releases and compare how videos perform across
+                channels. Each brand has its own queue, media library and account connections.
+              </p>
+              <h3>What if an upload times out?</h3>
+              <p>
+                When a delivery fails, the studio checks for an existing upload before retrying. I also
+                separated preparing a video from publishing it, so I can review the destination, audience and
+                disclosure for each release.
+              </p>
+              <small>Python · YouTube Data API · YouTube Analytics</small>
+              <a class="inline" href="cutroom/index.html">Visit the public overview →</a>
+            </article>
+          </details>
+          <details id="atlas" name="project">
+            <summary>
+              <b class="badge peaks"
+                ><svg viewBox="0 0 30 30"><path d="m3 23 9-16 5 9 4-6 7 13zm10 0 4-7" /></svg></b
+              ><span>Atlas<small>Cloud integrations and data visualization</small></span>
+            </summary>
+            <article>
+              <p>
+                I wanted to see spending, investments and workouts in one place. I built a private dashboard
+                that runs in my Google account and combines read-only financial feeds with spreadsheet data.
+              </p>
+              <h3>Keeping the dashboard responsive</h3>
+              <p>
+                A full refresh can take a minute. I save a daily snapshot so switching pages and filtering
+                transactions reuse the same data. The dashboard shows when the snapshot was taken, flags
+                incomplete history and lets me request a fresh copy.
+              </p>
+              <p>
+                Planning changes stay in a preview until I review the affected cells and save them to the
+                sheet.
+              </p>
+              <div class="example">
+                <label for="period">Explore sample spending</label>
+                <select id="period">
+                  <option>March</option>
+                  <option>April</option>
+                  <option>May</option>
+                </select>
+                <output for="period">$640 in March</output>
+                <div class="expenses">
+                  <span>Food</span><meter aria-label="Food" min="0" max="500" value="360"></meter
+                  ><span>$360</span> <span>Travel</span
+                  ><meter aria-label="Travel" min="0" max="500" value="180"></meter><span>$180</span>
+                  <span>Other</span><meter aria-label="Other" min="0" max="500" value="100"></meter
+                  ><span>$100</span>
+                </div>
+                <small>One local snapshot · No requests when switching months</small>
+              </div>
+              <small>JavaScript · Google Apps Script · Sheets · Plaid</small>
+            </article>
+          </details>
+          <details id="risk" name="project">
+            <summary>
+              <b class="badge chart"
+                ><svg viewBox="0 0 30 30"><path d="M3 16h6l4-10 5 18 3-8h6" /></svg></b
+              ><span>FinTech Risk Analyzer<small>Transaction scoring with a rules fallback</small></span>
+            </summary>
+            <article>
+              <p>
+                I built a Flask API and Angular dashboard that explain why a transaction was flagged. The
+                service combines a model prediction with explicit rules and returns reasons for each score.
+              </p>
+              <h3>What happens if the model goes offline?</h3>
+              <p>
+                The API can still explain a decision using transaction rules. Change the amount or time below
+                to see which rules contribute to the score.
+              </p>
+              <div class="example risk-demo">
+                <div class="score">
+                  <span>Fallback score</span><output for="amount overnight weekend"></output>
+                </div>
+                <div class="track"><i></i></div>
+                <label for="amount">Purchase amount <strong id="dollars"></strong></label>
+                <input id="amount" type="range" min="0" max="1500" step="25" value="550" />
+                <div class="checks">
+                  <label><input type="checkbox" id="overnight" />11 PM</label
+                  ><label><input type="checkbox" id="weekend" />Weekend</label>
+                </div>
+                <small id="factors"></small>
+                <small>Example with a low-risk merchant and device. The score adds up rule weights.</small>
+              </div>
+              <a
+                class="inline"
+                href="https://github.com/anushil7a/FinTech-Risk-Analyzer"
+                target="_blank"
+                rel="noopener"
+                >View source on GitHub ↗</a
+              >
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="images/desk/risk.webp"
+                src="images/Risk.mp4"
+                aria-label="FinTech Risk Analyzer demo"
+              ></video>
+            </article>
+          </details>
+        </section>
+
+        <section id="work" aria-label="Experience">
+          <h2>Experience</h2>
+          <article>
+            <small>Mar 2026 – Present · Austin, TX</small>
+            <h3>General Motors</h3>
+            <strong>Software Quality &amp; Test Engineer</strong>
+            <p>
+              I write Python and Robot Framework tests for over-the-air vehicle updates. Integrating the tests
+              with Git and Jenkins helped shorten regression cycles by about 35%.
+            </p>
+            <ul class="impact">
+              <li>
+                <b>Network validation.</b> I use packet captures to verify that a download actually switches
+                from cellular to Wi-Fi when the driver changes the setting.
+              </li>
+              <li>
+                <b>Failure diagnostics.</b> I automated Android log collection and built a tool that exports
+                device state to JSON. If the hardware is asleep, the collector wakes it and restores its
+                previous power state afterward.
+              </li>
+              <li>
+                <b>Build automation.</b> I validated a scheduled Jenkins job on test hardware. It checks the
+                GitHub API for new builds and skips unchanged builds before reserving a test bench.
+              </li>
+              <li>
+                <b>Developer tools.</b> I wrote a Python tool that filters timestamps and view settings out of
+                generated XML so reviewers can see which test logic changed in Git.
+              </li>
+              <li>
+                <b>Test reporting.</b> I rebuilt reports using native Robot Framework results so engineers can
+                inspect the steps behind each failure.
+              </li>
+            </ul>
+          </article>
+          <article>
+            <small>Oct – Dec 2025</small>
+            <h3>BizArch Solutions</h3>
+            <strong>AI Engineer Intern</strong>
+            <p>
+              I built a retrieval pipeline that processed over 100 support cases per run from Amazon S3. I
+              used FAISS to find relevant material and caching to cut redundant model and tool calls by 60%.
+            </p>
+          </article>
+          <article>
+            <small>Jun – Aug 2025</small>
+            <h3>Fannie Mae</h3>
+            <strong>Full Stack Engineer Intern</strong>
+            <p>
+              I built a property analytics dashboard in Angular and TypeScript. Live PostgreSQL queries cut
+              analysis time by 30%. I also integrated Karate and JUnit tests into the Gradle build for Spring
+              Boot services.
+            </p>
+          </article>
+          <article>
+            <small>Sep – Dec 2024</small>
+            <h3>Colvin Run</h3>
+            <strong>AI Engineer Intern</strong>
+            <p>I worked on counterfeit detection for supply chains using TensorFlow and PyTorch.</p>
+          </article>
+          <article>
+            <small>May – Aug 2024</small>
+            <h3>Freddie Mac</h3>
+            <strong>Software Engineer Intern</strong>
+            <p>
+              I tuned SQL queries and REST endpoints behind Spark reports. Indexing, caching and earlier
+              filtering increased throughput by 30% and cut database load in half.
+            </p>
+          </article>
+          <article>
+            <small>Jan – May 2024</small>
+            <h3>Solvitur Systems</h3>
+            <strong>Cyber Security Intern</strong>
+            <p>I tested end-to-end workflows and used static analysis to find security issues in code.</p>
+          </article>
+          <article>
+            <small>Jan – Aug 2023</small>
+            <h3>Uber</h3>
+            <strong>Fellow</strong>
+            <p>
+              I built SQL pricing models using internal data pipelines. The forecasts improved in accuracy by
+              15%.
+            </p>
+          </article>
+        </section>
+
+        <section id="stack" aria-label="Skills">
+          <h2>Skills</h2>
+          <h3 data-topic="testing">Test automation</h3>
+          <p>Python, Robot Framework, Playwright, pytest, Karate, JUnit</p>
+          <h3 data-topic="cloud">Cloud and delivery</h3>
+          <p>AWS, Azure, Linux, Jenkins, GitHub Actions, Docker, Kubernetes</p>
+          <h3 data-topic="frontend">Frontend</h3>
+          <p>TypeScript, JavaScript, HTML, CSS, Angular, React</p>
+          <h3 data-topic="backend">Backend</h3>
+          <p>Python, Node.js, Java, Spring Boot, Flask, FastAPI</p>
+          <h3 data-topic="databases">Databases</h3>
+          <p>SQL, PostgreSQL, MySQL, MongoDB</p>
+          <h3 data-topic="data">Data and ML</h3>
+          <p>Spark, FAISS, scikit-learn</p>
+          <a class="inline" href="#work">See where I’ve used them →</a>
+        </section>
+
+        <section id="education" aria-label="Education">
+          <h2>Education</h2>
+          <h3>George Mason University</h3>
+          <p>B.S. in Computer Science · GPA 3.8<br />Fairfax, Virginia · December 2025</p>
+          <h3>Certifications</h3>
+          <p>AWS Certified Solutions Architect – Associate</p>
+          <p>AWS Certified Cloud Practitioner<br /><small>January 2024 – January 2027</small></p>
+          <a class="inline" href="port.pdf" target="_blank" rel="noopener">Open résumé ↗</a>
+        </section>
+
+        <section id="contact" aria-label="Contact">
+          <h2>Get in touch</h2>
+          <p>
+            I’m based in Austin, Texas. I’m interested in software engineering roles in test automation,
+            integration, release engineering and cloud reliability.
+          </p>
+          <p>Have a role in mind or a question about a project? Email is the easiest way to reach me.</p>
+          <a class="contact" href="mailto:anushil7a@gmail.com"
+            ><svg><use href="#mail" /></svg>anushil7a@gmail.com</a
+          >
+          <button id="copy">Copy email</button><span role="status"></span>
+          <a
+            class="contact"
+            href="https://www.linkedin.com/in/anushil-adhikari/"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#linkedin" /></svg>LinkedIn ↗</a
+          >
+          <a class="contact" href="https://github.com/anushil7a" target="_blank" rel="noopener"
+            ><svg><use href="#github" /></svg>GitHub ↗</a
+          >
+          <a class="contact" href="port.pdf" download="Anushil-Adhikari-Resume.pdf"
+            ><svg><use href="#file" /></svg>Download résumé</a
+          >
+        </section>
+
+        <section id="terminal" aria-label="Terminal">
+          <h2>Rubber duck debugging</h2>
+          <p>Describe the bug out loud. I’ll wait.</p>
+          <p>Or try a command below.</p>
+          <div class="commands">
+            <button>whoami</button><button>projects</button><button>skills</button><button>duck</button
+            ><button>clear</button>
           </div>
-          <button class="btn btn--solid" type="submit">Send message</button>
-          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+          <div class="log" role="log"></div>
+          <div class="topics" aria-label="Browse skills" role="group" hidden></div>
+          <div id="skill-result" role="status"></div>
+          <form>
+            <label for="command">anushil ~ %</label
+            ><input
+              id="command"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="64"
+              aria-label="Terminal command"
+            /><button>Run</button>
+          </form>
+        </section>
       </div>
-
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="shell footer__inner">
-    <p class="footer__note">Built from scratch in HTML, CSS, and vanilla JavaScript. No template, no framework.</p>
-    <p class="footer__meta">© <span id="year">2026</span> Anushil Adhikari</p>
-  </div>
-</footer>
-
-<script src="js/site.js" defer></script>
-</body>
+    </main>
+  </body>
 </html>
