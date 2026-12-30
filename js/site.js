@@ -20,7 +20,103 @@ document.documentElement.classList.add("js");
 // A shared URL keeps the chosen preview across browsers. Bare links adapt to the viewport.
 const phone = matchMedia("(max-width:640px) and (orientation:portrait)");
 const scene = $(".scene");
+const ball = $(".ball");
+const deskStatus = $(".desk-status");
+const kickAnimations = [];
+const screenMenus = all(".screen [role=navigation], .screen nav");
+function stopKick() {
+  if (!kickAnimations.length) return;
+  for (const animation of kickAnimations) animation.cancel();
+  kickAnimations.length = 0;
+  for (const menu of screenMenus) menu.inert = false;
+  ball.removeAttribute("aria-disabled");
+  deskStatus.textContent = "Laptop ready.";
+}
+
+// The 4 × 4 sheet covers one 72° rotation between matching pentagons.
+function kickBall() {
+  if (kickAnimations.length) return;
+  for (const menu of screenMenus) menu.inert = true;
+  ball.setAttribute("aria-disabled", "true");
+  deskStatus.textContent = "The ball cracks the screen. The laptop is restarting.";
+  function play(element, frames, duration, delay = 0, fill = "none") {
+    const animation = element.animate(frames, { duration, delay, fill });
+    kickAnimations.push(animation);
+    return animation;
+  }
+
+  const still = reduced.matches;
+  const hit = still ? 0 : 450;
+  if (!still) {
+    const sphere = ball.querySelector("i");
+    const flight = [];
+    const spin = [];
+    // Distances in hundredths of the scene width. The impact is at 43% × 54% of the LCD.
+    for (let ms = 0; ms <= 1500; ms += 10) {
+      const t = Math.min(ms / hit, 1);
+      const back = Math.max(0, Math.min((ms - hit - 40) / 680, 1));
+      const bounce = Math.max(0, (ms - 1170) / 330);
+      const x = 34 * t - 31 * back - 3 * bounce;
+      const y = -11.38 * (t - back) - 23 * t * (1 - t) - 20 * back * (1 - back) - 7 * bounce * (1 - bounce);
+      const squash = Math.max(0, 1 - Math.abs(ms - hit - 20) / 40);
+      const scale = 1 - 0.24 * (t - back);
+      flight.push({
+        transform: `translate(${x}cqw, ${y}cqw) scale(${scale - 0.08 * squash}, ${scale + 0.06 * squash})`,
+      });
+      const frame = Math.round(32 * t - 26 * back - 6 * bounce) % 16;
+      spin.push({
+        backgroundPosition: `${((frame % 4) * 100) / 3}% ${(Math.floor(frame / 4) * 100) / 3}%`,
+        easing: "steps(1, end)",
+      });
+    }
+    play(sphere, flight, 1500);
+    play(sphere, spin, 1500);
+    play(
+      $(".ball-shadow"),
+      [
+        { opacity: 1 },
+        { opacity: 0, offset: 0.08 },
+        { opacity: 0, offset: 0.65 },
+        { opacity: 0.85, offset: 0.78 },
+        { opacity: 0.4, offset: 0.89 },
+        { opacity: 1 },
+      ],
+      1500,
+    );
+    for (const layer of [$(".mac-art"), screenEl]) {
+      play(layer, { translate: ["0", "0.35cqw 0.16cqw", "-0.2cqw", "0.12cqw", "0"] }, 210, hit);
+    }
+  }
+
+  const off = hit + (still ? 430 : 1100);
+  const boot = off + (still ? 260 : 730);
+  const load = still ? 600 : 1880;
+  const cracks = $(".cracks");
+  play(cracks, { opacity: [1, 1] }, off - hit + 130, hit);
+  if (!still) {
+    play(cracks, { clipPath: ["circle(10% at 43% 54%)", "circle(85% at 43% 54%)"] }, 115, hit);
+  }
+  play($(".startup"), { opacity: [0, 1] }, 150, boot, "both");
+  play($(".startup b"), { scale: ["0 1", ".35 1", ".52 1", ".54 1", ".9 1", "1 1"] }, load, boot, "forwards");
+  const duration = boot + load + 360 - off;
+  const restart = play(
+    $(".restart"),
+    [
+      { opacity: 0 },
+      { opacity: 1, offset: 100 / duration },
+      { opacity: 1, offset: 1 - 250 / duration },
+      { opacity: 0 },
+    ],
+    duration,
+    off,
+  );
+  restart.onfinish = stopKick;
+}
+ball.onclick = kickBall;
+reduced.addEventListener("change", stopKick);
+
 function updateDevice() {
+  stopKick();
   const choice = new URLSearchParams(location.search).get("device");
   const device = ["mac", "phone"].includes(choice) ? choice : phone.matches ? "phone" : "mac";
   document.body.dataset.device = device;
@@ -165,6 +261,7 @@ function launch(animate) {
 }
 
 function route() {
+  stopKick();
   const hash = location.hash.slice(1);
   const detail = featured.find((item) => item.id === hash);
   const id = detail ? "projects" : hash === "now" ? "about" : hash;
@@ -243,7 +340,9 @@ document.addEventListener("click", (event) => {
   if (link && link.hash && link.hash === location.hash) route();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && current !== "home") {
+  if (event.key !== "Escape") return;
+  stopKick();
+  if (current !== "home") {
     if (panel.classList.contains("menu-open")) {
       menu(false);
       $(".toggle").focus();

@@ -226,11 +226,6 @@ footer {
     23.5% 66%
   );
 }
-.camera-art {
-  clip-path: polygon(0 35%, 23.5% 35%, 23.5% 66%, 22.6% 74%, 17% 78%, 0 78%);
-  transform-origin: 13% 73%;
-  mask-image: linear-gradient(180deg, #000 74%, transparent 78%);
-}
 .cup-art {
   clip-path: polygon(
     77% 40%,
@@ -274,17 +269,21 @@ footer {
       transform 0.35s var(--motion),
       translate 0.38s ease-out;
   }
-  .camera-art {
-    translate: calc(var(--x, 0) * -0.55cqw) calc(var(--y, 0) * -0.28cqw);
-  }
   .cup-art {
     translate: calc(var(--x, 0) * -0.38cqw) calc(var(--y, 0) * -0.2cqw);
   }
   .duck-art {
     translate: calc(var(--x, 0) * 0.44cqw) calc(var(--y, 0) * 0.25cqw);
   }
-  .scene:has(.camera:is(:hover, :active, :focus-visible)) .camera-art {
-    transform: translateY(-0.38cqw) rotate(-3deg);
+  .ball {
+    translate: calc(var(--x, 0) * -0.55cqw) calc(var(--y, 0) * -0.28cqw);
+    transition: translate 0.38s ease-out;
+  }
+  .ball i {
+    transition: transform 0.32s var(--motion);
+  }
+  .ball:is(:hover, :focus-visible) i {
+    transform: translateY(-0.4cqw) rotate(-7deg);
   }
   .scene:has(.mug:is(:hover, :active, :focus-visible)) .cup-art {
     transform: translateY(-0.48cqw) rotate(4deg);
@@ -316,11 +315,91 @@ footer {
   height: 71%;
   border-radius: 3%;
 }
-.camera {
-  left: 2%;
-  top: 49%;
-  width: 20%;
-  height: 24%;
+.ball {
+  left: 3.25%;
+  top: 46%;
+  width: 18.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.ball-shadow {
+  pointer-events: none;
+  position: absolute;
+  inset: 90% -6% -7% -20%;
+  background:
+    radial-gradient(ellipse at 55% 53%, #241609dc 0%, #30271d80 17%, transparent 40%),
+    radial-gradient(ellipse at center, #533b265c, transparent 68%);
+  filter: blur(0.18cqw);
+}
+.ball i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url("../images/desk/football.webp") 0 0 / 400% 400%;
+  pointer-events: none;
+}
+.scene .ball[aria-disabled="true"] {
+  z-index: 2;
+  translate: none;
+  cursor: default;
+}
+.scene .ball[aria-disabled="true"]::after {
+  display: none;
+}
+.scene:has(.ball[aria-disabled="true"]) .laptop {
+  pointer-events: none;
+}
+.scene .ball[aria-disabled="true"] i {
+  transform: none;
+  transition: none;
+}
+.desk-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cracks,
+.restart {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-device="mac"] .scene .cracks {
+  background: #0b123550 url("../images/desk/cracks.webp") center / 100% 100%;
+}
+.restart {
+  display: grid;
+  place-items: center;
+  background: #060709;
+}
+.startup {
+  width: 24%;
+}
+.startup::before {
+  content: "";
+  display: block;
+  background: white;
+  mask: url("../images/desk/mark.svg") center / contain no-repeat;
+  height: 8cqw;
+  margin: 0 auto 5cqw;
+}
+.startup i {
+  display: block;
+  height: max(1px, 0.7cqw);
+  border-radius: 1cqw;
+  overflow: hidden;
+  background: #48494b;
+}
+.startup b {
+  display: block;
+  height: 100%;
+  background: white;
+  border-radius: inherit;
+  transform-origin: left;
 }
 .mug {
   left: 78%;
@@ -1202,6 +1281,7 @@ html:not(.js) .window {
 html:not(.js) .selected-title,
 html:not(.js) .example,
 html:not(.js) .prints,
+html:not(.js) .ball,
 html:not(.js) .titlebar,
 html:not(.js) aside,
 html:not(.js) .commands,
@@ -1341,7 +1421,7 @@ html:not(.js) #terminal form {
 }
 [data-device="phone"] .studio,
 [data-device="phone"] .prints,
-[data-device="phone"] .camera,
+[data-device="phone"] .ball,
 [data-device="phone"] .mug,
 [data-device="phone"] .duck,
 [data-device="phone"] .scene .shortcuts {

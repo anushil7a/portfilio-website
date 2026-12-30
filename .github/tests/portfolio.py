@@ -44,6 +44,27 @@ def check_contact(page):
         assert value in requests[1].post_data_buffer
 
 
+def check_kick(page):
+    ball = page.get_by_role("button", name="Kick the ball")
+    dock = page.locator(".screen .dock")
+    original_url = page.url
+    ball.press("Enter")
+    expect(ball).to_be_disabled()
+    expect(dock).to_have_attribute("inert", "")
+    expect(page.locator(".cracks")).to_have_css("opacity", "1")
+    expect(page.locator(".restart")).to_have_css("opacity", "1")
+    expect(page.locator(".startup")).to_have_css("opacity", "1")
+    expect(ball).to_be_enabled(timeout=4000)
+    expect(page.locator(".restart")).to_have_css("opacity", "0")
+    expect(page.locator(".cracks")).to_have_css("opacity", "0")
+    assert not dock.evaluate("el => el.inert")
+    assert original_url == page.url
+    ball.click()
+    page.keyboard.press("Escape")
+    expect(ball).to_be_enabled()
+    expect(page.locator(".restart")).to_have_css("opacity", "0")
+
+
 def check(page, width, height):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -66,6 +87,16 @@ def check(page, width, height):
         )
         if device == "phone":
             expect(page.locator(".prints")).to_be_hidden()
+            expect(page.locator(".ball")).to_be_hidden()
+        else:
+            expect(page.locator(".ball")).to_be_visible()
+    if width == 1440:
+        page.emulate_media(reduced_motion="no-preference")
+        page.reload()
+        check_kick(page)
+        page.emulate_media(reduced_motion="reduce")
+    if width == 390:
+        check_kick(page)
     # The device loop ends on Mac, where the two travel prints belong.
     page.locator(".prints").click()
     expect(page.locator("#prints-view")).to_be_visible()

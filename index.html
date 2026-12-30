@@ -75,7 +75,7 @@
     </svg>
 
     <!-- Wallpaper: Machhapuchhre by Bikalpa Pokhrel, https://unsplash.com/photos/vZ6MeF0pfzI -->
-    <div class="landing">
+    <div class="landing" id="home">
       <header>
         <div class="brand"><img src="images/desk/mark.svg" alt="" />Anushil Adhikari</div>
         <div class="devices" role="group" aria-label="Preview device">
@@ -96,10 +96,13 @@
 
       <div class="scene" aria-label="Anushil’s desk" role="main">
         <div class="studio" aria-hidden="true">
-          <i class="mac-art"></i><i class="camera-art"></i><i class="cup-art"></i><i class="duck-art"></i>
+          <i class="mac-art"></i><i class="cup-art"></i><i class="duck-art"></i>
         </div>
         <a class="hot laptop" href="#about" aria-label="Open Anushil’s portfolio"></a>
-        <a class="hot camera" href="#cutroom" aria-label="Explore Cutroom"></a>
+        <button class="hot ball" aria-label="Kick the ball">
+          <span class="ball-shadow"></span><i aria-hidden="true"></i>
+        </button>
+        <span class="desk-status" role="status"></span>
         <a class="hot mug" href="#contact" aria-label="Get in touch"></a>
         <a class="hot duck" href="#terminal" aria-label="Open terminal"></a>
         <button class="prints" aria-label="Enlarge travel photos" aria-haspopup="dialog">
@@ -111,6 +114,10 @@
           <svg viewBox="0 0 140 76"><path d="M133 9C102 81 75 45 89 35S102 86 5 50m17-5L5 50l11 16" /></svg>
         </a>
         <div class="screen">
+          <div class="cracks" aria-hidden="true"></div>
+          <div class="restart" aria-hidden="true">
+            <div class="startup"><i><b></b></i></div>
+          </div>
           <div class="bar" role="navigation" aria-label="Desktop menu">
             <a href="#home" aria-label="Return to desk"
               ><svg><use href="#back" /></svg> Desk</a

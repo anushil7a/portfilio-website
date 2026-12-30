@@ -6,7 +6,7 @@ Confirm contact form delivery before publishing the redesign.
 
 ## Progress
 
-- [x] Added shareable device views, desk interactions and a keyboard-accessible desktop.
+- [x] Added shareable device views, a keyboard-accessible desktop and a replayable soccer ball reboot.
 - [x] Added expandable roles, Mac-only travel prints and Terminal summaries for skills and three projects.
 - [x] Verified navigation, project controls and the résumé file at five Chromium viewport sizes.
 - [x] Restored the contact form and tested validation, failure and success with simulated responses.
