@@ -44,6 +44,48 @@ def check_contact(page):
         assert value in requests[1].post_data_buffer
 
 
+def check_sound(page):
+    # Observe actual media playback, including the interrupted mix, without mocking play().
+    page.add_init_script("""
+      window.cues = [];
+      window.Audio = class extends Audio {
+        constructor(src) {
+          super(src);
+          this.addEventListener("playing", () => window.cues.push(this));
+        }
+      };
+    """)
+    page.goto(URL + "?device=mac")
+    sound = page.get_by_role("button", name="Sound effects")
+    expect(sound).to_have_attribute("aria-pressed", "true")
+    assert page.evaluate("cues.length") == 0
+    page.locator(".ball").click()
+    page.wait_for_function("cues.some(clip => clip.src.endsWith('/kick.mp3'))")
+    sound.click()
+    expect(sound).to_have_attribute("aria-pressed", "false")
+    assert page.evaluate("cues.every(clip => clip.paused)")
+    page.reload()
+    expect(sound).to_have_attribute("aria-pressed", "false")
+    page.locator(".ball").click()
+    expect(page.locator(".cracks")).to_have_css("opacity", "1")
+    assert page.evaluate("cues.length") == 0
+    page.keyboard.press("Escape")
+    sound.press("Enter")
+    expect(sound).to_have_attribute("aria-pressed", "true")
+    for selector, cue in [(".prints", "photos"), (".duck", "duck"), (".mug", "mug"), (".laptop", "click")]:
+        page.evaluate("cues.length = 0")
+        page.locator(selector).click()
+        page.wait_for_function("file => cues.some(clip => clip.src.endsWith(file))", arg=f"/{cue}.mp3")
+        page.keyboard.press("Escape")
+        expect(page.locator("header")).to_be_visible()
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    page.locator(".ball").click()
+    page.wait_for_function("cues.some(clip => clip.src.endsWith('/quick.mp3'))")
+    page.keyboard.press("Escape")
+    assert page.evaluate("cues.every(clip => clip.paused)")
+
+
 def check_kick(page):
     ball = page.get_by_role("button", name="Kick the ball")
     dock = page.locator(".screen .dock")
@@ -188,4 +230,8 @@ with sync_playwright() as playwright:
         check(tab, width, height)
         tab.close()
         print(f"Passed at {width} × {height}", flush=True)
+    audio_tab = browser.new_page(reduced_motion="no-preference")
+    audio_tab.set_default_timeout(4000)
+    check_sound(audio_tab)
+    print("Passed sound playback and mute controls", flush=True)
     browser.close()

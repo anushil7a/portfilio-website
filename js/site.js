@@ -17,9 +17,53 @@ preview(true);
 
 document.documentElement.classList.add("js");
 
-// A shared URL keeps the chosen preview across browsers. Bare links adapt to the viewport.
 const phone = matchMedia("(max-width:640px) and (orientation:portrait)");
 const scene = $(".scene");
+const sound = $(".sound");
+const effects = new Map();
+for (const name of ["kick", "quick", "mug", "duck", "photos", "click"]) {
+  effects.set(name, new Audio(`sounds/${name}.mp3`));
+}
+
+function setSound(enabled) {
+  sound.setAttribute("aria-pressed", String(enabled));
+  sound.title = enabled ? "Mute sound effects" : "Unmute sound effects";
+  if (!enabled) for (const clip of effects.values()) clip.pause();
+}
+
+function playEffect(name) {
+  if (sound.getAttribute("aria-pressed") !== "true") return;
+  const clip = effects.get(name);
+  clip.currentTime = 0;
+  // A browser can deny playback without affecting the desk controls.
+  clip.play().catch(() => {});
+}
+
+try {
+  setSound(localStorage.getItem("desk-muted") !== "true");
+} catch {
+  // Storage is optional. The switch still works for the current visit.
+}
+sound.onclick = () => {
+  const enabled = sound.getAttribute("aria-pressed") !== "true";
+  setSound(enabled);
+  if (enabled) playEffect("click");
+  try {
+    localStorage.setItem("desk-muted", String(!enabled));
+  } catch {
+    // Private browsing may limit storage.
+  }
+};
+
+scene.addEventListener("click", (event) => {
+  const target = event.target.closest("a,button");
+  if (!target || target.matches(".ball")) return;
+  if (target.matches(".duck")) playEffect("duck");
+  else if (target.matches(".mug")) playEffect("mug");
+  else if (target.matches(".prints")) playEffect("photos");
+  else playEffect("click");
+});
+
 const ball = $(".ball");
 const deskStatus = $(".desk-status");
 const kickAnimations = [];
@@ -28,6 +72,8 @@ function stopKick() {
   if (!kickAnimations.length) return;
   for (const animation of kickAnimations) animation.cancel();
   kickAnimations.length = 0;
+  effects.get("kick").pause();
+  effects.get("quick").pause();
   for (const menu of screenMenus) menu.inert = false;
   ball.removeAttribute("aria-disabled");
   deskStatus.textContent = "Laptop ready.";
@@ -46,6 +92,8 @@ function kickBall() {
   }
 
   const still = reduced.matches;
+  // Each mix has its own impact and startup cues, played in one user gesture.
+  playEffect(still ? "quick" : "kick");
   const hit = still ? 0 : 450;
   if (!still) {
     const sphere = ball.querySelector("i");
@@ -57,11 +105,11 @@ function kickBall() {
       const back = Math.max(0, Math.min((ms - hit - 40) / 680, 1));
       const bounce = Math.max(0, (ms - 1170) / 330);
       const x = 34 * t - 31 * back - 3 * bounce;
-      const y = -11.38 * (t - back) - 23 * t * (1 - t) - 20 * back * (1 - back) - 7 * bounce * (1 - bounce);
+      const y = -11.38 * (t - back) - 23 * t * (1 - t) - 15 * back * (1 - back) - 7 * bounce * (1 - bounce);
       const squash = Math.max(0, 1 - Math.abs(ms - hit - 20) / 40);
       const scale = 1 - 0.24 * (t - back);
       flight.push({
-        transform: `translate(${x}cqw, ${y}cqw) scale(${scale - 0.08 * squash}, ${scale + 0.06 * squash})`,
+        transform: `translate(${x}cqw, ${y}cqw) scale(${scale - 0.045 * squash}, ${scale + 0.035 * squash})`,
       });
       const frame = Math.round(32 * t - 26 * back - 6 * bounce) % 16;
       spin.push({
@@ -84,7 +132,7 @@ function kickBall() {
       1500,
     );
     for (const layer of [$(".mac-art"), screenEl]) {
-      play(layer, { translate: ["0", "0.35cqw 0.16cqw", "-0.2cqw", "0.12cqw", "0"] }, 210, hit);
+      play(layer, { translate: ["0", "0.24cqw 0.1cqw", "-0.13cqw", "0.05cqw", "0"] }, 210, hit);
     }
   }
 
@@ -92,9 +140,13 @@ function kickBall() {
   const boot = off + (still ? 260 : 730);
   const load = still ? 600 : 1880;
   const cracks = $(".cracks");
-  play(cracks, { opacity: [1, 1] }, off - hit + 130, hit);
+  play(cracks, { opacity: [1, 1] }, off - hit + 220, hit);
   if (!still) {
-    play(cracks, { clipPath: ["circle(10% at 43% 54%)", "circle(85% at 43% 54%)"] }, 115, hit);
+    // The first breaks run out from under the ball, then finer branches follow.
+    const spread = { clipPath: ["circle(7% at 43% 54%)", "circle(83% at 43% 54%)"] };
+    play(cracks, spread, 280, hit);
+    play(cracks.firstElementChild, spread, 360, hit + 80, "backwards");
+    play(cracks, { backgroundColor: ["#06132a00", "#06132a33", "#06132a80"] }, off - hit - 280, hit + 280, "forwards");
   }
   play($(".startup"), { opacity: [0, 1] }, 150, boot, "both");
   play($(".startup b"), { scale: ["0 1", ".35 1", ".52 1", ".54 1", ".9 1", "1 1"] }, load, boot, "forwards");
@@ -103,7 +155,7 @@ function kickBall() {
     $(".restart"),
     [
       { opacity: 0 },
-      { opacity: 1, offset: 100 / duration },
+      { opacity: 1, offset: 200 / duration },
       { opacity: 1, offset: 1 - 250 / duration },
       { opacity: 0 },
     ],
@@ -115,6 +167,7 @@ function kickBall() {
 ball.onclick = kickBall;
 reduced.addEventListener("change", stopKick);
 
+// A shared URL keeps the chosen preview across browsers. Bare links adapt to the viewport.
 function updateDevice() {
   stopKick();
   const choice = new URLSearchParams(location.search).get("device");
@@ -125,6 +178,7 @@ function updateDevice() {
 }
 for (const button of all("[data-view]"))
   button.onclick = () => {
+    playEffect("click");
     const url = new URL(location.href);
     url.searchParams.set("device", button.dataset.view);
     history.replaceState(null, "", url);

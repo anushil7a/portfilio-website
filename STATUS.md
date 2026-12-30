@@ -6,9 +6,9 @@ Confirm contact form delivery before publishing the redesign.
 
 ## Progress
 
-- [x] Added shareable device views, a keyboard-accessible desktop and a replayable soccer ball reboot.
+- [x] Added shareable device views, keyboard navigation and a soccer ball reboot with a mute button.
 - [x] Added expandable roles, Mac-only travel prints and Terminal summaries for skills and three projects.
-- [x] Verified navigation, project controls and the résumé file at five Chromium viewport sizes.
+- [x] Checked the layout at five Chromium viewport sizes and verified sound playback and mute persistence.
 - [x] Restored the contact form and tested validation, failure and success with simulated responses.
 - [ ] Verify inbox delivery with a live submission.
 - [x] Kept the published Cutroom overview, privacy policy and terms available.

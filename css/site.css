@@ -101,6 +101,7 @@ footer {
 }
 header {
   top: clamp(20px, 4vh, 52px);
+  gap: 12px;
   font-size: 15px;
   font-weight: 500;
 }
@@ -122,6 +123,25 @@ header {
   color: var(--link);
 }
 
+.sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #e6e7ea;
+  background: #f0f1f3;
+  transition: background 0.2s;
+}
+.sound:hover {
+  background: #e4e6ea;
+}
+.sound[aria-pressed="true"] .muted,
+.sound[aria-pressed="false"] .waves,
+html:not(.js) .sound {
+  display: none;
+}
 .devices {
   display: flex;
   gap: 3px;
@@ -369,7 +389,12 @@ footer {
   pointer-events: none;
 }
 [data-device="mac"] .scene .cracks {
-  background: #0b123550 url("../images/desk/cracks.webp") center / 100% 100%;
+  background: url("../images/desk/cracks.webp") center / 100% 100%;
+}
+[data-device="mac"] .scene .cracks i {
+  position: absolute;
+  inset: 0;
+  background: url("../images/desk/splinters.webp") center / 100% 100%;
 }
 .restart {
   display: grid;
@@ -547,6 +572,8 @@ footer {
   transform: translate(-7%, 4%);
 }
 .screen {
+  /* Keep the glass below the rebounding ball even after the laptop stops shaking. */
+  isolation: isolate;
   top: 17.32%;
   left: 25.25%;
   width: 49.45%;
@@ -1393,6 +1420,14 @@ html:not(.js) #terminal form {
   .brand img {
     width: 32px;
   }
+  .sound {
+    width: 38px;
+    height: 38px;
+  }
+  .sound svg {
+    width: 18px;
+    height: 18px;
+  }
   .devices {
     gap: 0;
     padding: 3px;
@@ -1406,12 +1441,26 @@ html:not(.js) #terminal form {
     width: 15px;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 389px) {
   .devices svg {
     display: none;
   }
   .brand img {
     width: 26px;
+  }
+}
+@media (max-width: 351px) {
+  :root {
+    --margin: 10px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  header {
+    gap: 6px;
+  }
+  .devices button {
+    padding-inline: 8px;
   }
 }
 [data-device="phone"] .scene {
