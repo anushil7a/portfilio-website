@@ -256,7 +256,7 @@
 
         <section id="projects" aria-label="Projects">
           <h2>Projects</h2>
-          <p>Four systems I’ve built and the failures I designed for.</p>
+          <p>Three systems I’ve built and the failures I designed for.</p>
           <details id="tailor" name="project">
             <summary>
               <b class="badge receipt">✓</b
@@ -339,53 +339,6 @@
                 <small>One local snapshot · No requests when switching months</small>
               </div>
               <small>JavaScript · Google Apps Script · Sheets · Plaid</small>
-            </article>
-          </details>
-          <details id="risk" name="project">
-            <summary>
-              <b class="badge chart"
-                ><svg viewBox="0 0 30 30"><path d="M3 16h6l4-10 5 18 3-8h6" /></svg></b
-              ><span>FinTech Risk Analyzer<small>Transaction scoring with a rules fallback</small></span>
-            </summary>
-            <article>
-              <p>
-                I built a Flask API and Angular dashboard that explain why a transaction was flagged. The
-                service combines a model prediction with explicit rules and returns reasons for each score.
-              </p>
-              <h3>What happens if the model goes offline?</h3>
-              <p>
-                The API can still explain a decision using transaction rules. Change the amount or time below
-                to see which rules contribute to the score.
-              </p>
-              <div class="example risk-demo">
-                <div class="score">
-                  <span>Fallback score</span><output for="amount overnight weekend"></output>
-                </div>
-                <div class="track"><i></i></div>
-                <label for="amount">Purchase amount <strong id="dollars"></strong></label>
-                <input id="amount" type="range" min="0" max="1500" step="25" value="550" />
-                <div class="checks">
-                  <label><input type="checkbox" id="overnight" />11 PM</label
-                  ><label><input type="checkbox" id="weekend" />Weekend</label>
-                </div>
-                <small id="factors"></small>
-                <small>Example with a low-risk merchant and device. The score adds up rule weights.</small>
-              </div>
-              <a
-                class="inline"
-                href="https://github.com/anushil7a/FinTech-Risk-Analyzer"
-                target="_blank"
-                rel="noopener"
-                >View source on GitHub ↗</a
-              >
-              <video
-                controls
-                playsinline
-                preload="none"
-                poster="images/desk/risk.webp"
-                src="images/Risk.mp4"
-                aria-label="FinTech Risk Analyzer demo"
-              ></video>
             </article>
           </details>
         </section>

@@ -80,22 +80,15 @@ def check(page, width, height):
     expect(page.locator("#about")).to_be_visible()
     page.locator('.selected a[href="#tailor"]').click()
     expect(page.locator("#tailor article")).to_be_visible()
-    assert page.locator("#projects details").count() == 4
+    assert page.locator("#projects details").count() == 3
     assert not page.locator("#response,#upload,#photos").count()
-    for project in ("cutroom", "atlas", "risk"):
+    for project in ("cutroom", "atlas"):
         page.locator(f"#{project} summary").click()
         expect(page.locator(f"#{project} article")).to_be_visible()
         assert page.locator("details[open]").count() == 1
         if project == "atlas":
             page.select_option("#period", "April")
             expect(page.locator("#atlas output")).to_have_text("$770 in April")
-    for amount, score in [(100, 20), (125, 30), (500, 30), (525, 40), (1000, 40), (1025, 50)]:
-        page.locator("#amount").fill(str(amount))
-        expect(page.locator("#risk output")).to_contain_text(f"{score}/100")
-    page.locator("#overnight").check()
-    expect(page.locator("#risk output")).to_have_text("High · 70/100")
-    page.locator("#weekend").check()
-    expect(page.locator("#risk output")).to_have_text("High · 80/100")
     page.locator('.bar a[href="#work"]').click()
     expect(page.locator("#work")).to_be_visible()
     jobs = page.locator("#work details")
@@ -112,12 +105,15 @@ def check(page, width, height):
     expect(page.locator("#work details[open]")).to_have_count(1)
     page.goto(URL + "#terminal")
     cmd = page.locator("#command")
-    page.locator(".commands").get_by_text("projects", exact=True).click()
+    commands = page.locator(".commands")
+    commands.get_by_text("whoami", exact=True).click()
+    expect(page.locator(".log")).to_contain_text("Hi, I’m Anushil!")
+    expect(page.locator(".log")).to_contain_text("software tester at General Motors")
+    commands.get_by_text("projects", exact=True).click()
     topics = page.get_by_role("group", name="Browse projects")
     result = page.locator("#topic-result")
-    expect(topics.get_by_role("button")).to_have_count(4)
-    for name, key in [("Resume Tailor", "tailor"), ("Cutroom", "cutroom"),
-                      ("Atlas", "atlas"), ("FinTech Risk Analyzer", "risk")]:
+    expect(topics.get_by_role("button")).to_have_count(3)
+    for name, key in [("Resume Tailor", "tailor"), ("Cutroom", "cutroom"), ("Atlas", "atlas")]:
         button = topics.get_by_role("button", name=name)
         button.click()
         expect(button).to_have_attribute("aria-pressed", "true")

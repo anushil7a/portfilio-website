@@ -956,10 +956,6 @@ details[open] summary {
 .peaks {
   background: #087969;
 }
-.chart {
-  background: #162438;
-  color: #f5ac52;
-}
 #projects article {
   padding: 0 4px 22px;
 }
@@ -978,10 +974,6 @@ details[open] summary {
 .example label {
   cursor: pointer;
 }
-.example input {
-  accent-color: var(--link);
-  margin: 0 6px 0 0;
-}
 output {
   display: block;
   font:
@@ -989,15 +981,6 @@ output {
     monospace;
   margin: 12px 0;
 }
-video {
-  width: 100%;
-  max-height: 340px;
-  border-radius: 10px;
-  margin-top: 16px;
-  background: #202226;
-  display: block;
-}
-
 #work summary {
   display: grid;
   grid-template-columns: 1fr auto 18px;
@@ -1666,59 +1649,6 @@ meter::-moz-meter-bar {
     top: 93%;
   }
 }
-.score,
-.risk-demo label,
-.checks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.score output {
-  margin: 0;
-  font-family: inherit;
-  font-weight: 600;
-}
-.track {
-  height: 8px;
-  background: #dfe3eb;
-  border-radius: 4px;
-  overflow: hidden;
-  margin: 12px 0 20px;
-}
-.track i {
-  display: block;
-  height: 100%;
-  background: #146a9a;
-  transition: width 0.2s;
-}
-.track i[data-level="High"] {
-  background: #bb432c;
-}
-.track i[data-level="Medium"] {
-  background: #ab650b;
-}
-#amount {
-  display: block;
-  width: 100%;
-  margin: 10px 0 8px;
-  cursor: pointer;
-}
-.checks {
-  justify-content: start;
-  gap: 22px;
-  margin: 12px 0;
-}
-.checks label {
-  gap: 2px;
-}
-.risk-demo small {
-  line-height: 1.5;
-  margin-top: 10px;
-}
-#factors {
-  color: #313945;
-}
 .topics {
   display: flex;
   gap: 8px;
@@ -1748,15 +1678,4 @@ meter::-moz-meter-bar {
 }
 #terminal .log {
   margin: 16px 0;
-}
-@media (max-width: 420px) {
-  .score {
-    flex-wrap: wrap;
-  }
-  .score output {
-    font-size: 16px;
-  }
-  .score span {
-    font-size: 14px;
-  }
 }

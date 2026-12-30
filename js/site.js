@@ -172,7 +172,6 @@ function route() {
   const running = document.body.classList.contains("running");
   const entering = !running && current !== undefined;
   menu(false);
-  all("video").forEach((video) => video.pause());
   panel.hidden = !page;
   if (id === "desktop") screenEl.setAttribute("role", "main");
   else screenEl.removeAttribute("role");
@@ -262,9 +261,8 @@ route();
 
 featured.forEach((item) =>
   item.addEventListener("toggle", () => {
-    if (!item.open) item.querySelector("video")?.pause();
-    else if (current === "projects") pages.scrollTop = item.offsetTop - pages.offsetTop - 12;
     if (current === "projects") {
+      if (item.open) pages.scrollTop = item.offsetTop - pages.offsetTop - 12;
       const hash = featured.find((project) => project.open)?.id || "projects";
       if (location.hash !== "#" + hash) history.replaceState(null, "", "#" + hash);
     }
@@ -284,32 +282,6 @@ $("#period").onchange = (event) => {
   });
   period.nextElementSibling.textContent = "$" + amounts.reduce((a, b) => a + b) + " in " + period.value;
 };
-// FinTech Risk Analyzer, api/app.py, _calculate_rule_based_score.
-// Both merchant and device are low risk. No coordinates are supplied.
-function scoreTransaction() {
-  const amount = Number($("#amount").value);
-  const purchase = amount > 1000 ? 30 : amount > 500 ? 20 : amount > 100 ? 10 : 0;
-  const late = $("#overnight").checked ? 20 : 0;
-  const weekend = $("#weekend").checked ? 10 : 0;
-  const total = 20 + purchase + late + weekend;
-  const level = total < 30 ? "Low" : total < 70 ? "Medium" : "High";
-  $("#dollars").textContent = "$" + amount.toLocaleString("en-US");
-  $(".score output").textContent = level + " · " + total + "/100";
-  $(".track i").style.width = total + "%";
-  $(".track i").dataset.level = level;
-  $("#factors").textContent = [
-    "Merchant +10",
-    "Device +10",
-    "Amount +" + purchase,
-    late && "Time +20",
-    weekend && "Weekend +10",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}
-$(".risk-demo").oninput = scoreTransaction;
-scoreTransaction();
-
 const viewer = $("#prints-view");
 $(".prints").onclick = () => {
   if (!viewer.querySelector("img")) {
@@ -373,7 +345,10 @@ contact.addEventListener("submit", async (event) => {
 
 // This is a local command palette. Input is only ever displayed as text.
 const responses = new Map([
-  ["whoami", "Anushil Adhikari · Software Quality & Test Engineer at General Motors"],
+  [
+    "whoami",
+    "Hi, I’m Anushil! I’m a software tester at General Motors. I write Python tests for over-the-air vehicle updates. Great to meet you!",
+  ],
   ["duck", "Quack. What’s the smallest input that still breaks it?"],
   ["help", "Try whoami, projects, skills, skills databases, duck or clear."],
 ]);
