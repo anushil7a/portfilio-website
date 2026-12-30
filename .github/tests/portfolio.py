@@ -64,12 +64,17 @@ def check(page, width, height):
         assert page.locator(".scene .screen").evaluate(
             "el => {const b=el.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth && b.bottom<=innerHeight}"
         )
-    page.locator(f"[data-view={default}]").click()
+        if device == "phone":
+            expect(page.locator(".prints")).to_be_hidden()
+    # The device loop ends on Mac, where the two travel prints belong.
     page.locator(".prints").click()
     expect(page.locator("#prints-view")).to_be_visible()
     assert page.locator("#prints-view img").count() == 2
     page.keyboard.press("Escape")
     expect(page.locator("#prints-view")).to_be_hidden()
+    page.locator(f"[data-view={default}]").click()
+    if default == "phone":
+        expect(page.locator(".prints")).to_be_hidden()
     page.locator(".laptop").focus()
     page.keyboard.press("Enter")
     expect(page.locator("#about")).to_be_visible()
@@ -107,18 +112,35 @@ def check(page, width, height):
     expect(page.locator("#work details[open]")).to_have_count(1)
     page.goto(URL + "#terminal")
     cmd = page.locator("#command")
+    page.locator(".commands").get_by_text("projects", exact=True).click()
+    topics = page.get_by_role("group", name="Browse projects")
+    result = page.locator("#topic-result")
+    expect(topics.get_by_role("button")).to_have_count(4)
+    for name, key in [("Resume Tailor", "tailor"), ("Cutroom", "cutroom"),
+                      ("Atlas", "atlas"), ("FinTech Risk Analyzer", "risk")]:
+        button = topics.get_by_role("button", name=name)
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(topics.locator('[aria-pressed="true"]')).to_have_count(1)
+        expect(result).to_have_text(page.locator(f"#{key} article p").first.text_content())
+        assert page.url.endswith("#terminal")
+    for text in ("project Resume Tailor", "projects tailor"):
+        cmd.fill(text)
+        cmd.press("Enter")
+        expect(result).to_contain_text("job search tool")
     cmd.fill("skills")
     cmd.press("Enter")
-    expect(page.locator(".topics")).to_be_visible()
+    expect(page.get_by_role("group", name="Browse skills")).to_be_visible()
+    expect(page.locator(".topics button")).to_have_count(6)
     for topic in page.locator(".topics button").all():
         topic.click()
         key = topic.get_attribute("data-topic")
         expected = page.locator(f'#stack [data-topic="{key}"] + p').text_content()
-        expect(page.locator("#skill-result")).to_have_text(expected)
+        expect(page.locator("#topic-result")).to_have_text(expected)
     for text in ("skills databases", "skills db", "skills database"):
         cmd.fill(text)
         cmd.press("Enter")
-        expect(page.locator("#skill-result")).to_have_text("SQL, PostgreSQL, MySQL, MongoDB")
+        expect(page.locator("#topic-result")).to_have_text("SQL, PostgreSQL, MySQL, MongoDB")
     cmd.fill("clear")
     cmd.press("Enter")
     expect(page.locator(".topics")).to_be_hidden()

@@ -395,18 +395,6 @@ footer {
   position: absolute;
   cursor: zoom-in;
 }
-[data-device="phone"] .prints {
-  width: 50%;
-  height: 14%;
-  left: -18%;
-  top: 68%;
-  z-index: 1;
-}
-[data-device="phone"] .prints img {
-  height: 84%;
-  border-width: 1.5cqw 1.5cqw 4cqw;
-  box-shadow: 0 1px 5px #0004;
-}
 #prints-view {
   border: none;
   background: transparent;
@@ -1369,6 +1357,7 @@ html:not(.js) #terminal form {
   margin-top: -24px;
 }
 [data-device="phone"] .studio,
+[data-device="phone"] .prints,
 [data-device="phone"] .camera,
 [data-device="phone"] .mug,
 [data-device="phone"] .duck,
@@ -1752,7 +1741,7 @@ meter::-moz-meter-bar {
   background: #cce6ff;
   color: #152231;
 }
-#skill-result {
+#topic-result {
   color: white;
   font: inherit;
   margin-bottom: 20px;

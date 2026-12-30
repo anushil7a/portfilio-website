@@ -374,49 +374,66 @@ contact.addEventListener("submit", async (event) => {
 // This is a local command palette. Input is only ever displayed as text.
 const responses = new Map([
   ["whoami", "Anushil Adhikari · Software Quality & Test Engineer at General Motors"],
-  ["projects", featured.map((project) => project.querySelector("span").firstChild.textContent).join(" · ")],
-
   ["duck", "Quack. What’s the smallest input that still breaks it?"],
   ["help", "Try whoami, projects, skills, skills databases, duck or clear."],
 ]);
-// Use the same groups as the Skills window so the two views cannot drift.
-const groups = all("#stack [data-topic]");
+// Keep Terminal in sync with the Projects and Skills windows.
+const projects = featured.map((project) => ({
+  key: project.id,
+  label: project.querySelector("summary span").firstChild.textContent.trim(),
+  description: project.querySelector("article p").textContent.trim(),
+}));
+const skills = all("#stack [data-topic]").map((group) => ({
+  key: group.dataset.topic,
+  label: group.textContent,
+  description: group.nextElementSibling.textContent,
+}));
+const skillAliases = new Map([
+  ["db", "databases"],
+  ["database", "databases"],
+  ["devops", "cloud"],
+  ["automation", "testing"],
+  ["ml", "data"],
+]);
 const topics = $(".topics");
-for (const group of groups) {
-  const button = document.createElement("button");
-  button.textContent = group.textContent;
-  button.dataset.topic = group.dataset.topic;
-  button.onclick = () => showSkills(group.dataset.topic);
-  topics.append(button);
-}
-function showSkills(topic) {
-  const aliases = {
-    db: "databases",
-    database: "databases",
-    devops: "cloud",
-    automation: "testing",
-    ml: "data",
-  };
-  const key = Object.hasOwn(aliases, topic) ? aliases[topic] : topic;
-  const group = groups.find((item) => item.dataset.topic === key);
+const result = $("#topic-result");
+function browse(kind, query) {
+  const isProject = kind === "project";
+  const items = isProject ? projects : skills;
+  const key = isProject ? query : skillAliases.get(query) || query;
+  const selected = items.find((item) => item.key === key || item.label.toLowerCase() === key);
+  topics.setAttribute("aria-label", isProject ? "Browse projects" : "Browse skills");
+  topics.replaceChildren();
+  for (const item of items) {
+    const button = document.createElement("button");
+    button.textContent = item.label;
+    button.dataset.topic = item.key;
+    button.onclick = () => select(item);
+    topics.append(button);
+  }
   topics.hidden = false;
-  for (const button of topics.children) button.setAttribute("aria-pressed", button.dataset.topic === key);
-  $("#skill-result").textContent = group
-    ? group.nextElementSibling.textContent
-    : "Choose a category or type skills databases.";
-  pages.scrollTop = pages.scrollHeight;
+  select(selected);
+
+  function select(item) {
+    for (const button of topics.children)
+      button.setAttribute("aria-pressed", button.dataset.topic === item?.key);
+    result.textContent = item ? item.description : isProject
+      ? "Choose a project or type project atlas."
+      : "Choose a category or type skills databases.";
+    pages.scrollTop = pages.scrollHeight;
+  }
 }
 function run(command) {
   topics.hidden = true;
-  $("#skill-result").textContent = "";
+  result.textContent = "";
   const log = $(".log");
   if (command === "clear") log.replaceChildren();
   else if (command) {
     const line = document.createElement("b");
     line.textContent = "anushil ~ % " + command;
     log.append(line, "\n");
-    const skills = command.match(/^skills?(?:\s+(.+))?$/);
-    if (skills) showSkills(skills[1]);
+    const match = command.match(/^(project|skill)s?(?:\s+(.+))?$/);
+    if (match) browse(match[1], match[2]);
     else log.append((responses.get(command) || responses.get("help")) + "\n\n");
   }
   $("#command").value = "";
