@@ -6,7 +6,7 @@ const pages = $(".pages");
 const compact = matchMedia("(max-width:850px),(max-height:570px)");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const sections = all("section");
-const featured = all("details[id]");
+const featured = all("#projects details[id]");
 let lastFocus, current, transition;
 function preview(isPreview) {
   screenEl.querySelectorAll("a").forEach((link) => {
@@ -195,7 +195,7 @@ function route() {
           easing: "cubic-bezier(.24,.8,.25,1)",
         });
       }
-      (lastFocus?.matches("a") && !screenEl.contains(lastFocus) ? lastFocus : $(".laptop")).focus({
+      (lastFocus?.matches("a,button") && !screenEl.contains(lastFocus) ? lastFocus : $(".laptop")).focus({
         preventScroll: true,
       });
       position();
@@ -230,7 +230,7 @@ function route() {
     );
   }
   if (id === "projects") {
-    all("details").forEach((item) => {
+    featured.forEach((item) => {
       item.open = item === detail;
     });
   }
@@ -254,13 +254,13 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener(
   "wheel",
   (event) => {
-    if (current === "home" && !event.ctrlKey && event.deltaY > 12) location.hash = "about";
+    if (current === "home" && !viewer.open && !event.ctrlKey && event.deltaY > 12) location.hash = "about";
   },
   { passive: true },
 );
 route();
 
-all("details").forEach((item) =>
+featured.forEach((item) =>
   item.addEventListener("toggle", () => {
     if (!item.open) item.querySelector("video")?.pause();
     else if (current === "projects") pages.scrollTop = item.offsetTop - pages.offsetTop - 12;
@@ -310,16 +310,66 @@ function scoreTransaction() {
 $(".risk-demo").oninput = scoreTransaction;
 scoreTransaction();
 
-$("#copy").onclick = async () => {
-  const email = $(".contact").textContent;
-  try {
-    await navigator.clipboard.writeText(email);
-    $("[role=status]").textContent = "Copied";
-  } catch {
-    window.getSelection().selectAllChildren($(".contact"));
-    $("[role=status]").textContent = "Email selected for copying";
+const viewer = $("#prints-view");
+$(".prints").onclick = () => {
+  if (!viewer.querySelector("img")) {
+    for (const image of all(".prints img")) viewer.querySelector("div").append(image.cloneNode());
   }
+  viewer.showModal();
 };
+viewer.onclick = (event) => {
+  if (event.target === viewer) viewer.close();
+};
+
+const contact = $("#contactForm");
+const statusLine = $("#formStatus");
+const send = contact.querySelector("button");
+
+contact.addEventListener("input", (event) => {
+  event.target.setCustomValidity("");
+  statusLine.textContent = "";
+});
+contact.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (send.disabled) return;
+  const fields = [...contact.querySelectorAll("input,textarea")];
+  for (const field of fields) {
+    field.value = field.value.trim();
+    if (field.required && field.value.length < field.minLength) {
+      field.setCustomValidity("Enter at least " + field.minLength + " characters.");
+    }
+  }
+  if (!contact.reportValidity()) return;
+
+  const data = new FormData(contact);
+  if (!data.get("_subject")) data.delete("_subject");
+  send.disabled = true;
+  fields.forEach((field) => (field.readOnly = true));
+  statusLine.classList.remove("error");
+  statusLine.textContent = "Sending…";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(contact.action, {
+      method: "POST",
+      body: data,
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response.ok || response.redirected) throw new Error("Submission unconfirmed");
+    contact.reset();
+    statusLine.textContent = "Thanks for reaching out. Your message was sent.";
+  } catch {
+    statusLine.classList.add("error");
+    statusLine.textContent =
+      "Delivery unconfirmed. Your message is still here. You can email me directly using the link above.";
+  } finally {
+    clearTimeout(timer);
+    send.disabled = false;
+    fields.forEach((field) => (field.readOnly = false));
+    if (current === "contact") statusLine.scrollIntoView({ block: "nearest" });
+  }
+});
 
 // This is a local command palette. Input is only ever displayed as text.
 const responses = new Map([
@@ -375,7 +425,7 @@ function run(command) {
 $(".commands").onclick = (event) => {
   if (event.target.matches("button")) run(event.target.textContent);
 };
-$("form").onsubmit = (event) => {
+$("#terminal form").onsubmit = (event) => {
   event.preventDefault();
   run($("#command").value.trim().toLowerCase());
 };

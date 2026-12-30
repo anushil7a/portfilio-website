@@ -2,13 +2,15 @@
 
 ## Working on now
 
-Review the Mac and phone previews on the redesign branch before publishing.
+Confirm contact form delivery before publishing the redesign.
 
 ## Progress
 
 - [x] Added shareable device views, desk interactions and a keyboard-accessible desktop.
-- [x] Updated the work history, four featured projects and searchable terminal skills.
-- [x] Verified navigation, project controls and résumé download at five Chromium viewport sizes.
+- [x] Added expandable roles, two travel prints, four featured projects and terminal skill filters.
+- [x] Verified navigation, project controls and the résumé file at five Chromium viewport sizes.
+- [x] Restored the contact form and tested validation, failure and success with simulated responses.
+- [ ] Verify inbox delivery with a live submission.
 - [x] Checked the risk demo video and kept the published Cutroom overview, privacy policy and terms available.
 - [ ] Verify the LinkedIn profile manually. Automated requests were blocked.
 

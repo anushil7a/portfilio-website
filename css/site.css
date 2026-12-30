@@ -87,7 +87,7 @@ footer,
 .lights,
 .titlebar,
 .commands,
-form {
+#terminal form {
   display: flex;
   align-items: center;
 }
@@ -358,6 +358,104 @@ footer {
 .dock a:is(:hover, :focus-visible)::before {
   transform: translate(-50%, -8px);
   opacity: 1;
+}
+.prints {
+  width: 18%;
+  height: 14%;
+  top: 74%;
+  left: 2%;
+}
+.prints img {
+  position: absolute;
+  width: 64%;
+  height: 80%;
+  top: 4%;
+  left: 0;
+  border: 0.48cqw solid #fff;
+  border-bottom-width: 1.2cqw;
+  box-shadow: 0 0.2cqw 0.55cqw #322a2445;
+  background: white;
+  transform: rotate(-11deg);
+  transition: transform 0.35s var(--motion);
+}
+.prints img + img {
+  left: 43%;
+  top: 21%;
+  transform: rotate(9deg);
+  object-position: center 38%;
+}
+.prints:hover img:first-child {
+  transform: translate(-6%, -8%) rotate(-17deg);
+}
+.prints:hover img + img {
+  transform: translate(6%, 2%) rotate(14deg);
+}
+
+.prints {
+  position: absolute;
+  cursor: zoom-in;
+}
+[data-device="phone"] .prints {
+  width: 50%;
+  height: 14%;
+  left: -18%;
+  top: 68%;
+  z-index: 1;
+}
+[data-device="phone"] .prints img {
+  height: 84%;
+  border-width: 1.5cqw 1.5cqw 4cqw;
+  box-shadow: 0 1px 5px #0004;
+}
+#prints-view {
+  border: none;
+  background: transparent;
+  padding: 40px 24px 28px;
+  overflow: visible;
+  max-width: 95vw;
+}
+#prints-view::backdrop {
+  background: #0a121ddd;
+  backdrop-filter: blur(10px);
+}
+#prints-view button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: white;
+  font-size: 24px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+#prints-view div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#prints-view img {
+  width: min(40vw, 53dvh, 510px);
+  aspect-ratio: 1.15;
+  border: 9px solid white;
+  border-bottom-width: 30px;
+  box-shadow: 0 12px 28px #0003;
+  transform: rotate(-5deg);
+}
+#prints-view img + img {
+  transform: rotate(5deg);
+  object-position: center 38%;
+  margin-left: -3%;
+}
+@media (orientation: portrait) {
+  #prints-view div {
+    flex-direction: column;
+  }
+  #prints-view img {
+    width: min(75vw, 38dvh);
+  }
+  #prints-view img + img {
+    margin: -3% 0 0;
+  }
 }
 .hint {
   top: 24%;
@@ -719,7 +817,7 @@ aside a[aria-current] {
   background: white;
   scrollbar-gutter: stable;
 }
-section {
+.pages section {
   max-width: 744px;
   padding: 36px 44px 52px;
   margin: auto;
@@ -791,16 +889,14 @@ small {
   font-weight: 500;
   font-size: 15px;
 }
-.primary,
-#copy {
+.primary {
   display: inline-block;
   background: var(--link);
   color: white;
   padding: 9px 16px;
   border-radius: 9px;
 }
-a.primary:hover,
-#copy:hover {
+.primary:hover {
   background: #0754ab;
   text-decoration: none;
 }
@@ -825,8 +921,7 @@ summary small,
   margin-top: 2px;
 }
 details,
-.selected a,
-#work article {
+.selected a {
   border-bottom: 1px solid #e5e6ea;
 }
 summary::after,
@@ -914,30 +1009,170 @@ video {
   background: #202226;
   display: block;
 }
-#work article {
-  padding: 16px 0 8px;
+
+#work summary {
+  display: grid;
+  grid-template-columns: 1fr auto 18px;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 12px 0;
+  align-items: center;
 }
-#work h3 {
-  margin: 6px 0 2px;
+#work summary small {
+  grid-area: 2/1/3/2;
+  margin: 0;
 }
-#work strong {
+#work .dates {
+  grid-area: 1/2/3/3;
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #626872;
+}
+#work summary::after {
+  grid-area: 1/3/3/4;
+}
+.job {
+  padding: 0 0 16px;
+}
+#work .job p {
+  margin: 0;
   font-size: 15px;
-  font-weight: 500;
-  color: #465775;
+  line-height: 1.55;
 }
-.contact {
+.impact {
+  font-size: 15px;
+  color: #41454c;
+  padding-left: 20px;
+  margin: 12px 0 0;
+}
+.impact li + li {
+  margin-top: 6px;
+}
+.impact li::marker {
+  color: #89919a;
+}
+#contactForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#contactForm label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+}
+#contactForm label span {
+  font-weight: 400;
+  color: #656973;
+}
+#contactForm input,
+#contactForm textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #bfc5ce;
+  background: white;
+  color: var(--ink);
+  border-radius: 8px;
+  font:
+    400 16px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  padding: 9px 12px;
+  margin-top: 6px;
+  resize: vertical;
+}
+#contactForm :is(input, textarea):focus {
+  border-color: var(--link);
+  outline: 3px solid #1377e51c;
+  outline-offset: 0;
+}
+.send-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 0 8px;
-}
-#copy {
+  gap: 16px;
+  flex-wrap: wrap;
   font-size: 14px;
-  padding: 6px 12px;
-  margin: 4px 12px 10px 32px;
 }
-[role="status"] {
+.send-row button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.send-row button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.send-row svg {
+  width: 17px;
+}
+#formStatus {
   font-size: 14px;
+  color: #006442;
+}
+#formStatus.error {
+  color: #a12d16;
+}
+@media (max-width: 600px) {
+  #work summary {
+    grid-template-columns: 1fr auto 12px;
+    column-gap: 8px;
+  }
+  #work .dates {
+    grid-area: 1/2/2/3;
+    font-size: 12px;
+  }
+  #work summary small {
+    grid-column: 1/3;
+  }
+  #contactForm,
+  .pair {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #contactForm {
+    margin-top: 16px;
+  }
+  .send-row {
+    gap: 10px;
+  }
+}
+@media (max-width: 355px) {
+  #work .dates {
+    grid-area: 3/1/4/3;
+  }
+  #work summary::after {
+    grid-row: 1/4;
+  }
+}
+@media (min-width: 601px) and (max-height: 775px) {
+  #contact {
+    padding-block: 22px;
+  }
+  #contactForm {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  #contactForm textarea {
+    height: 90px;
+  }
+  #work {
+    padding-block: 22px;
+  }
+  #work summary {
+    padding-block: 9px;
+  }
 }
 #terminal {
   background: #161a20;
@@ -960,7 +1195,7 @@ video {
   flex-wrap: wrap;
 }
 .commands button,
-form button {
+#terminal form button {
   padding: 4px 10px;
   background: #303640;
   border-radius: 6px;
@@ -972,13 +1207,13 @@ form button {
   margin: 24px 0;
 }
 .log b,
-form label {
+#terminal form label {
   color: #75dda9;
 }
-form {
+#terminal form {
   gap: 8px;
 }
-form input {
+#terminal form input {
   background: transparent;
   border: none;
   color: white;
@@ -995,11 +1230,11 @@ html:not(.js) .window {
 }
 html:not(.js) .selected-title,
 html:not(.js) .example,
-html:not(.js) #copy,
+html:not(.js) .prints,
 html:not(.js) .titlebar,
 html:not(.js) aside,
 html:not(.js) .commands,
-html:not(.js) form {
+html:not(.js) #terminal form {
   display: none;
 }
 
@@ -1047,7 +1282,7 @@ html:not(.js) form {
     height: 28px;
     line-height: 16px;
   }
-  section {
+  .pages section {
     padding: 28px;
   }
   .running .bar {
@@ -1243,7 +1478,7 @@ html:not(.js) form {
   }
 }
 @media (max-width: 560px) {
-  section {
+  .pages section {
     padding: 22px 18px 36px;
   }
   .profile {
@@ -1442,18 +1677,6 @@ meter::-moz-meter-bar {
     top: 93%;
   }
 }
-.impact {
-  padding-left: 19px;
-  color: #41454c;
-}
-.impact li {
-  line-height: 1.55;
-  margin: 12px 0;
-}
-.impact b {
-  font-weight: 600;
-  color: var(--ink);
-}
 .score,
 .risk-demo label,
 .checks {
@@ -1522,7 +1745,7 @@ meter::-moz-meter-bar {
 }
 .commands button:hover,
 .topics button:hover,
-form button:hover {
+#terminal form button:hover {
   background: #415267;
 }
 .topics button[aria-pressed="true"] {

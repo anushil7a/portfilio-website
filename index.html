@@ -102,6 +102,10 @@
         <a class="hot camera" href="#cutroom" aria-label="Explore Cutroom"></a>
         <a class="hot mug" href="#contact" aria-label="Get in touch"></a>
         <a class="hot duck" href="#terminal" aria-label="Open terminal"></a>
+        <button class="prints" aria-label="Enlarge travel photos" aria-haspopup="dialog">
+          <img src="images/desk/falls.webp" alt="Anushil beside a waterfall" />
+          <img src="images/desk/boat.webp" alt="Anushil at a mountain lake" />
+        </button>
         <a class="hint" href="#about"
           >Click to explore
           <svg viewBox="0 0 140 76"><path d="M133 9C102 81 75 45 89 35S102 86 5 50m17-5L5 50l11 16" /></svg>
@@ -182,6 +186,10 @@
       </footer>
     </div>
 
+    <dialog id="prints-view" aria-label="Travel photos">
+      <form method="dialog"><button aria-label="Close photos" autofocus>×</button></form>
+      <div></div>
+    </dialog>
     <main class="window" aria-label="Portfolio browser">
       <div class="titlebar">
         <div class="lights">
@@ -384,87 +392,95 @@
 
         <section id="work" aria-label="Experience">
           <h2>Experience</h2>
-          <article>
-            <small>Mar 2026 – Present · Austin, TX</small>
-            <h3>General Motors</h3>
-            <strong>Software Quality &amp; Test Engineer</strong>
-            <p>
-              I write Python and Robot Framework tests for over-the-air vehicle updates. Integrating the tests
-              with Git and Jenkins helped shorten regression cycles by about 35%.
-            </p>
-            <ul class="impact">
-              <li>
-                <b>Network validation.</b> I use packet captures to verify that a download actually switches
-                from cellular to Wi-Fi when the driver changes the setting.
-              </li>
-              <li>
-                <b>Failure diagnostics.</b> I automated Android log collection and built a tool that exports
-                device state to JSON. If the hardware is asleep, the collector wakes it and restores its
-                previous power state afterward.
-              </li>
-              <li>
-                <b>Build automation.</b> I validated a scheduled Jenkins job on test hardware. It checks the
-                GitHub API for new builds and skips unchanged builds before reserving a test bench.
-              </li>
-              <li>
-                <b>Developer tools.</b> I wrote a Python tool that filters timestamps and view settings out of
-                generated XML so reviewers can see which test logic changed in Git.
-              </li>
-              <li>
-                <b>Test reporting.</b> I rebuilt reports using native Robot Framework results so engineers can
-                inspect the steps behind each failure.
-              </li>
-            </ul>
-          </article>
-          <article>
-            <small>Oct – Dec 2025</small>
-            <h3>BizArch Solutions</h3>
-            <strong>AI Engineer Intern</strong>
-            <p>
-              I built a retrieval pipeline that processed over 100 support cases per run from Amazon S3. I
-              used FAISS to find relevant material and caching to cut redundant model and tool calls by 60%.
-            </p>
-          </article>
-          <article>
-            <small>Jun – Aug 2025</small>
-            <h3>Fannie Mae</h3>
-            <strong>Full Stack Engineer Intern</strong>
-            <p>
-              I built a property analytics dashboard in Angular and TypeScript. Live PostgreSQL queries cut
-              analysis time by 30%. I also integrated Karate and JUnit tests into the Gradle build for Spring
-              Boot services.
-            </p>
-          </article>
-          <article>
-            <small>Sep – Dec 2024</small>
-            <h3>Colvin Run</h3>
-            <strong>AI Engineer Intern</strong>
-            <p>I worked on counterfeit detection for supply chains using TensorFlow and PyTorch.</p>
-          </article>
-          <article>
-            <small>May – Aug 2024</small>
-            <h3>Freddie Mac</h3>
-            <strong>Software Engineer Intern</strong>
-            <p>
-              I tuned SQL queries and REST endpoints behind Spark reports. Indexing, caching and earlier
-              filtering increased throughput by 30% and cut database load in half.
-            </p>
-          </article>
-          <article>
-            <small>Jan – May 2024</small>
-            <h3>Solvitur Systems</h3>
-            <strong>Cyber Security Intern</strong>
-            <p>I tested end-to-end workflows and used static analysis to find security issues in code.</p>
-          </article>
-          <article>
-            <small>Jan – Aug 2023</small>
-            <h3>Uber</h3>
-            <strong>Fellow</strong>
-            <p>
-              I built SQL pricing models using internal data pipelines. The forecasts improved in accuracy by
-              15%.
-            </p>
-          </article>
+          <details name="employment">
+            <summary>
+              <span class="employer">General Motors</span><small>Software Quality &amp; Test Engineer</small
+              ><span class="dates">Mar 2026 – Present</span>
+            </summary>
+            <div class="job">
+              <p>
+                In Austin, I build Python and Robot Framework tests for over-the-air vehicle updates.
+                Connecting them to Git and Jenkins helped shorten regression cycles by about 35%.
+              </p>
+              <ul class="impact">
+                <li>Verified cellular and Wi-Fi switching with packet captures.</li>
+                <li>Automated Android log collection and exported device state as JSON for debugging.</li>
+                <li>
+                  Validated a Jenkins job that checks GitHub for new builds before reserving test hardware.
+                </li>
+                <li>
+                  Filtered timestamps and view settings out of XML so reviewers can see changes to test logic.
+                </li>
+                <li>Built failure reports from native Robot Framework results.</li>
+              </ul>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">BizArch Solutions</span><small>AI Engineer Intern</small
+              ><span class="dates">Oct – Dec 2025</span>
+            </summary>
+            <div class="job">
+              <p>
+                I built a retrieval pipeline that processed over 100 support cases per run from Amazon S3. I
+                used FAISS to find relevant material and caching to cut redundant model and tool calls by 60%.
+              </p>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">Fannie Mae</span><small>Full Stack Engineer Intern</small
+              ><span class="dates">Jun – Aug 2025</span>
+            </summary>
+            <div class="job">
+              <p>
+                I built a property analytics dashboard in Angular and TypeScript. Live PostgreSQL queries cut
+                analysis time by 30%. I also integrated Karate and JUnit tests into the Gradle build for
+                Spring Boot services.
+              </p>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">Colvin Run</span><small>AI Engineer Intern</small
+              ><span class="dates">Sep – Dec 2024</span>
+            </summary>
+            <div class="job">
+              <p>I worked on counterfeit detection for supply chains using TensorFlow and PyTorch.</p>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">Freddie Mac</span><small>Software Engineer Intern</small
+              ><span class="dates">May – Aug 2024</span>
+            </summary>
+            <div class="job">
+              <p>
+                I tuned SQL queries and REST endpoints behind Spark reports. Indexing, caching and earlier
+                filtering increased throughput by 30% and cut database load in half.
+              </p>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">Solvitur Systems</span><small>Cyber Security Intern</small
+              ><span class="dates">Jan – May 2024</span>
+            </summary>
+            <div class="job">
+              <p>I tested end-to-end workflows and used static analysis to find security issues in code.</p>
+            </div>
+          </details>
+          <details name="employment">
+            <summary>
+              <span class="employer">Uber</span><small>Fellow</small><span class="dates">Jan – Aug 2023</span>
+            </summary>
+            <div class="job">
+              <p>
+                I built SQL pricing models using internal data pipelines. The forecasts improved in accuracy
+                by 15%.
+              </p>
+            </div>
+          </details>
         </section>
 
         <section id="stack" aria-label="Skills">
@@ -496,28 +512,31 @@
 
         <section id="contact" aria-label="Contact">
           <h2>Get in touch</h2>
-          <p>
-            I’m based in Austin, Texas. I’m interested in software engineering roles in test automation,
-            integration, release engineering and cloud reliability.
-          </p>
-          <p>Have a role in mind or a question about a project? Email is the easiest way to reach me.</p>
-          <a class="contact" href="mailto:anushil7a@gmail.com"
-            ><svg><use href="#mail" /></svg>anushil7a@gmail.com</a
-          >
-          <button id="copy">Copy email</button><span role="status"></span>
-          <a
-            class="contact"
-            href="https://www.linkedin.com/in/anushil-adhikari/"
-            target="_blank"
-            rel="noopener"
-            ><svg><use href="#linkedin" /></svg>LinkedIn ↗</a
-          >
-          <a class="contact" href="https://github.com/anushil7a" target="_blank" rel="noopener"
-            ><svg><use href="#github" /></svg>GitHub ↗</a
-          >
-          <a class="contact" href="port.pdf" download="Anushil-Adhikari-Resume.pdf"
-            ><svg><use href="#file" /></svg>Download résumé</a
-          >
+          <p>Have a role in mind or a question about a project?</p>
+          <form id="contactForm" action="https://formspree.io/f/mpwanawg" method="post">
+            <div class="pair">
+              <label
+                >Name<input name="name" autocomplete="name" required minlength="2" maxlength="100"
+              /></label>
+              <label
+                >Email<input type="email" name="_replyto" autocomplete="email" required maxlength="254"
+              /></label>
+            </div>
+            <label>Subject <span>(optional)</span><input name="_subject" maxlength="200" /></label>
+            <label
+              >Message<textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea>
+            </label>
+            <div class="send-row">
+              <button type="submit" class="primary">
+                Send message
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3" />
+                </svg>
+              </button>
+              <a href="mailto:anushil7a@gmail.com">anushil7a@gmail.com</a>
+            </div>
+            <div id="formStatus" role="status" aria-live="polite"></div>
+          </form>
         </section>
 
         <section id="terminal" aria-label="Terminal">

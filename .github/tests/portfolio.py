@@ -6,6 +6,44 @@ ROOT = Path(__file__).resolve().parents[2]
 URL = "http://127.0.0.1:4173/"
 
 
+def check_contact(page):
+    # Fulfill every submission locally. This test never contacts the form provider.
+    requests = []
+    def intercept(route):
+        requests.append(route.request)
+        route.fulfill(status=503 if len(requests) == 1 else 200,
+                      headers={"Access-Control-Allow-Origin": "*"},
+                      json={"ok": len(requests) > 1})
+
+    page.route("https://formspree.io/**", intercept)
+    page.goto(URL + "#contact")
+    form = page.locator("#contactForm")
+    expect(form).to_have_attribute("action", "https://formspree.io/f/mpwanawg")
+    assert page.locator("#contact a").count() == 1
+    expect(page.locator("#contact a")).to_have_attribute("href", "mailto:anushil7a@gmail.com")
+    button = form.locator("button")
+    button.click()
+    assert not requests
+    form.locator("[name=name]").fill("Test Visitor")
+    form.locator("[name=_replyto]").fill("visitor@example.com")
+    message = form.locator("textarea")
+    message.fill("               ")
+    button.click()
+    assert not requests
+    message.fill("Testing this form offline.")
+    button.click()
+    expect(page.locator("#formStatus")).to_contain_text("unconfirmed")
+    expect(message).to_have_value("Testing this form offline.")
+    assert b'_subject' not in requests[0].post_data_buffer
+    form.locator("[name=_subject]").fill("Sample message")
+    button.click()
+    expect(page.locator("#formStatus")).to_contain_text("was sent")
+    expect(message).to_have_value("")
+    assert len(requests) == 2 and requests[1].method == "POST"
+    for value in (b'Test Visitor', b'visitor@example.com', b'Sample message', b'Testing this form offline.'):
+        assert value in requests[1].post_data_buffer
+
+
 def check(page, width, height):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -27,6 +65,11 @@ def check(page, width, height):
             "el => {const b=el.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth && b.bottom<=innerHeight}"
         )
     page.locator(f"[data-view={default}]").click()
+    page.locator(".prints").click()
+    expect(page.locator("#prints-view")).to_be_visible()
+    assert page.locator("#prints-view img").count() == 2
+    page.keyboard.press("Escape")
+    expect(page.locator("#prints-view")).to_be_hidden()
     page.locator(".laptop").focus()
     page.keyboard.press("Enter")
     expect(page.locator("#about")).to_be_visible()
@@ -50,7 +93,18 @@ def check(page, width, height):
     expect(page.locator("#risk output")).to_have_text("High · 80/100")
     page.locator('.bar a[href="#work"]').click()
     expect(page.locator("#work")).to_be_visible()
-    assert page.locator(".impact li").count() == 5
+    jobs = page.locator("#work details")
+    assert jobs.count() == 7
+    expect(page.locator("#work details[open]")).to_have_count(0)
+    for job in jobs.all():
+        job.locator("summary").press("Enter")
+        expect(job.locator(".job")).to_be_visible()
+        expect(page.locator("#work details[open]")).to_have_count(1)
+        assert page.url.endswith("#work")
+    page.locator('.bar a[href="#projects"]').click()
+    expect(page.locator("#projects")).to_be_visible()
+    expect(page.locator("#projects details[open]")).to_have_count(0)
+    expect(page.locator("#work details[open]")).to_have_count(1)
     page.goto(URL + "#terminal")
     cmd = page.locator("#command")
     cmd.fill("skills")
@@ -69,10 +123,9 @@ def check(page, width, height):
     cmd.press("Enter")
     expect(page.locator(".topics")).to_be_hidden()
     expect(page.locator(".log")).to_be_empty()
-    page.goto(URL + "#contact")
-    with page.expect_download() as download:
-        page.locator("[download]").click()
-    assert download.value.path().read_bytes() == (ROOT / "port.pdf").read_bytes()
+    check_contact(page)
+    expect(page.locator('aside a[href="port.pdf"]')).to_have_count(1)
+    assert page.request.get(URL + "port.pdf").body() == (ROOT / "port.pdf").read_bytes()
     page.keyboard.press("Escape")
     expect(page.locator("header")).to_be_visible()
     assert not errors, errors
