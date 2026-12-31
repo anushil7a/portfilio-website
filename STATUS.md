@@ -2,17 +2,18 @@
 
 ## Working on now
 
-Check the new portfolio tabs and links on mobile and with a keyboard.
+Confirm contact form delivery and the LinkedIn profile on the public portfolio.
 
 ## Progress
 
-- [x] Linked the interactive Atlas dashboard from the Projects tab at [/atlas/](https://anushiladhikari.com/atlas/).
-- [x] Added the standalone [Atlas demo](atlas/index.html) with fictional data and checked navigation, mobile layouts and budget edits offline.
-- [x] Rebuilt the portfolio around a tabbed layout.
-- [x] Updated the résumé links and OutfitGenie video.
-- [x] Published the Cutroom overview, privacy policy and terms.
-- [ ] Test navigation and keyboard focus on each tab.
-- [ ] Verify the résumé download, video playback and Cutroom links on mobile.
+- [x] Updated About, Projects and Terminal for Atlas, RoleFlow and OutfitGenie. Kept the [interactive Atlas demo](https://anushiladhikari.com/atlas/) and removed the OutfitGenie video button.
+- [x] Updated the résumé, education, expandable roles and Terminal skills.
+- [x] Added shareable device views, keyboard navigation and an interactive soccer ball. Verified sound and mute persistence.
+- [x] Refreshed the Mac travel prints and checked the photo viewer and phone layout.
+- [x] Restored the contact form and tested validation, failure and success with simulated responses.
+- [ ] Verify inbox delivery with a live submission.
+- [x] Kept the published Cutroom overview, privacy policy and terms available.
+- [ ] Verify the LinkedIn profile manually. Automated requests were blocked.
 
 ## Recent commits
 
