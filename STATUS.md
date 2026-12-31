@@ -2,7 +2,7 @@
 
 ## Working on now
 
-Confirm contact form delivery and the LinkedIn profile on the public portfolio.
+The portfolio is live and all planned checks are complete.
 
 ## Progress
 
@@ -10,10 +10,9 @@ Confirm contact form delivery and the LinkedIn profile on the public portfolio.
 - [x] Updated the résumé, education, expandable roles and Terminal skills.
 - [x] Added shareable device views, keyboard navigation and an interactive soccer ball. Verified sound and mute persistence.
 - [x] Refreshed the Mac travel prints and checked the photo viewer and phone layout.
-- [x] Restored the contact form and tested validation, failure and success with simulated responses.
-- [ ] Verify inbox delivery with a live submission.
+- [x] Restored the contact form, tested validation and error handling, and confirmed inbox delivery with a live submission.
 - [x] Kept the published Cutroom overview, privacy policy and terms available.
-- [ ] Verify the LinkedIn profile manually. Automated requests were blocked.
+- [x] Confirmed that the LinkedIn button opens the correct profile.
 
 ## Recent commits
 
