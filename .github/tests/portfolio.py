@@ -151,17 +151,18 @@ def check(page, width, height):
     page.locator(".laptop").focus()
     page.keyboard.press("Enter")
     expect(page.locator("#about")).to_be_visible()
-    page.locator('.selected a[href="#tailor"]').click()
-    expect(page.locator("#tailor article")).to_be_visible()
+    page.locator('.selected a[href="#roleflow"]').click()
+    expect(page.locator("#roleflow article")).to_be_visible()
     assert page.locator("#projects details").count() == 3
     assert not page.locator("#response,#upload,#photos").count()
-    for project in ("cutroom", "atlas"):
+    for project in ("outfitgenie", "atlas"):
         page.locator(f"#{project} summary").click()
         expect(page.locator(f"#{project} article")).to_be_visible()
         assert page.locator("details[open]").count() == 1
-        if project == "atlas":
-            page.select_option("#period", "April")
-            expect(page.locator("#atlas output")).to_have_text("$770 in April")
+    expect(page.locator("#outfitgenie a, #outfitgenie video")).to_have_count(0)
+    expect(page.locator("#atlas article a")).to_have_attribute("href", "https://anushiladhikari.com/atlas/")
+    expect(page.locator("#atlas article a")).to_be_visible()
+    expect(page.locator("#period")).to_have_count(0)
     page.locator('.bar a[href="#work"]').click()
     expect(page.locator("#work")).to_be_visible()
     jobs = page.locator("#work details")
@@ -181,12 +182,12 @@ def check(page, width, height):
     commands = page.locator(".commands")
     commands.get_by_text("whoami", exact=True).click()
     expect(page.locator(".log")).to_contain_text("Hi, I’m Anushil!")
-    expect(page.locator(".log")).to_contain_text("software tester at General Motors")
+    expect(page.locator(".log")).to_contain_text("At General Motors, I build tools")
     commands.get_by_text("projects", exact=True).click()
     topics = page.get_by_role("group", name="Browse projects")
     result = page.locator("#topic-result")
     expect(topics.get_by_role("button")).to_have_count(3)
-    for name, key in [("Resume Tailor", "tailor"), ("Cutroom", "cutroom"), ("Atlas", "atlas")]:
+    for name, key in [("RoleFlow", "roleflow"), ("OutfitGenie", "outfitgenie"), ("Atlas", "atlas")]:
         button = topics.get_by_role("button", name=name)
         button.click()
         expect(button).to_have_attribute("aria-pressed", "true")
@@ -196,7 +197,7 @@ def check(page, width, height):
     for text in ("project Resume Tailor", "projects tailor"):
         cmd.fill(text)
         cmd.press("Enter")
-        expect(result).to_contain_text("job search tool")
+        expect(result).to_have_text(page.locator("#roleflow article p").first.text_content())
     cmd.fill("skills")
     cmd.press("Enter")
     expect(page.get_by_role("group", name="Browse skills")).to_be_visible()
@@ -209,7 +210,7 @@ def check(page, width, height):
     for text in ("skills databases", "skills db", "skills database"):
         cmd.fill(text)
         cmd.press("Enter")
-        expect(page.locator("#topic-result")).to_have_text("SQL, PostgreSQL, MySQL, MongoDB")
+        expect(page.locator("#topic-result")).to_have_text("SQL, PostgreSQL, Redis, SQLite")
     cmd.fill("clear")
     cmd.press("Enter")
     expect(page.locator(".topics")).to_be_hidden()

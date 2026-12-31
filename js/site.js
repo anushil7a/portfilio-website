@@ -317,7 +317,8 @@ function launch(animate) {
 function route() {
   stopKick();
   const hash = location.hash.slice(1);
-  const detail = featured.find((item) => item.id === hash);
+  const projectId = hash === "tailor" ? "roleflow" : hash;
+  const detail = featured.find((item) => item.id === projectId);
   const id = detail ? "projects" : hash === "now" ? "about" : hash;
   const page = sections.find((item) => item.id === id);
   const running = document.body.classList.contains("running");
@@ -421,20 +422,6 @@ featured.forEach((item) =>
     }
   }),
 );
-// Illustrative, offline examples. No account or customer data is used here.
-$("#period").onchange = (event) => {
-  const period = event.target;
-  const amounts = [
-    [360, 180, 100],
-    [275, 420, 75],
-    [310, 85, 140],
-  ][period.selectedIndex];
-  all("meter").forEach((bar, i) => {
-    bar.value = amounts[i];
-    bar.nextElementSibling.textContent = "$" + amounts[i];
-  });
-  period.nextElementSibling.textContent = "$" + amounts.reduce((a, b) => a + b) + " in " + period.value;
-};
 const viewer = $("#prints-view");
 $(".prints").onclick = () => {
   if (!viewer.querySelector("img")) {
@@ -500,7 +487,7 @@ contact.addEventListener("submit", async (event) => {
 const responses = new Map([
   [
     "whoami",
-    "Hi, I’m Anushil! I’m a software tester at General Motors. I write Python tests for over-the-air vehicle updates. Great to meet you!",
+    "Hi, I’m Anushil! I’m a software engineer in Austin. At General Motors, I build tools that turn release notes into tests and help engineers investigate failures. Great to meet you!",
   ],
   ["duck", "Quack. What’s the smallest input that still breaks it?"],
   ["help", "Try whoami, projects, skills, skills databases, duck or clear."],
@@ -516,19 +503,27 @@ const skills = all("#stack [data-topic]").map((group) => ({
   label: group.textContent,
   description: group.nextElementSibling.textContent,
 }));
+const projectAliases = new Map([
+  ["tailor", "roleflow"],
+  ["resume tailor", "roleflow"],
+  ["role flow", "roleflow"],
+  ["outfit genie", "outfitgenie"],
+]);
 const skillAliases = new Map([
   ["db", "databases"],
   ["database", "databases"],
   ["devops", "cloud"],
   ["automation", "testing"],
   ["ml", "data"],
+  ["ai", "data"],
 ]);
 const topics = $(".topics");
 const result = $("#topic-result");
 function browse(kind, query) {
   const isProject = kind === "project";
   const items = isProject ? projects : skills;
-  const key = isProject ? query : skillAliases.get(query) || query;
+  const aliases = isProject ? projectAliases : skillAliases;
+  const key = aliases.get(query) || query;
   const selected = items.find((item) => item.key === key || item.label.toLowerCase() === key);
   topics.setAttribute("aria-label", isProject ? "Browse projects" : "Browse skills");
   topics.replaceChildren();

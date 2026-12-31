@@ -2,13 +2,14 @@
 
 ## Working on now
 
-Confirm contact form delivery before publishing the redesign.
+Confirm contact form delivery and the LinkedIn profile on the public portfolio.
 
 ## Progress
 
-- [x] Added shareable device views, keyboard navigation and a soccer ball reboot with a mute button.
-- [x] Added expandable roles, Mac-only travel prints and Terminal summaries for skills and three projects.
-- [x] Checked the layout at five Chromium viewport sizes and verified sound playback and mute persistence.
+- [x] Updated About, Projects and Terminal for Atlas, RoleFlow and OutfitGenie. Kept the [interactive Atlas demo](https://anushiladhikari.com/atlas/) and removed the OutfitGenie video button.
+- [x] Updated the résumé, education, expandable roles and Terminal skills.
+- [x] Added shareable device views, keyboard navigation and an interactive soccer ball. Verified sound and mute persistence.
+- [x] Refreshed the Mac travel prints and checked the photo viewer and phone layout.
 - [x] Restored the contact form and tested validation, failure and success with simulated responses.
 - [ ] Verify inbox delivery with a live submission.
 - [x] Kept the published Cutroom overview, privacy policy and terms available.

@@ -6,7 +6,7 @@
     <title>Anushil Adhikari · Software Engineer</title>
     <meta
       name="description"
-      content="Software engineering portfolio of Anushil Adhikari in Austin, TX. Vehicle software validation at General Motors, test automation, cloud integrations and release engineering."
+      content="Anushil Adhikari is a software engineer in Austin, Texas. Explore release automation at General Motors and personal projects including Atlas, RoleFlow and OutfitGenie."
     />
     <link rel="canonical" href="https://anushiladhikari.com/" />
     <meta property="og:title" content="Anushil Adhikari · Software Engineer" />
@@ -14,7 +14,7 @@
     <meta property="og:url" content="https://anushiladhikari.com/" />
     <meta
       property="og:description"
-      content="Explore my desk, projects and work on software reliability at General Motors."
+      content="Explore my desk, the release testing system I built at General Motors, and my projects Atlas, RoleFlow and OutfitGenie."
     />
     <meta property="og:image" content="https://anushiladhikari.com/images/profile.jpg" />
     <link rel="icon" href="images/desk/mark.svg" />
@@ -113,8 +113,8 @@
         <a class="hot mug" href="#contact" aria-label="Get in touch"></a>
         <a class="hot duck" href="#terminal" aria-label="Open terminal"></a>
         <button class="prints" aria-label="Enlarge travel photos" aria-haspopup="dialog">
-          <img src="images/desk/falls.webp" alt="Anushil beside a waterfall" />
-          <img src="images/desk/boat.webp" alt="Anushil at a mountain lake" />
+          <img loading="lazy" src="images/desk/ridge.webp" alt="Two climbers on a snowy ridge under a golden sky" />
+          <img loading="lazy" src="images/desk/elephants.webp" alt="Anushil smiling between two elephants under the palms" />
         </button>
         <a class="hint" href="#about"
           >Click to explore
@@ -249,17 +249,26 @@
           <div class="profile">
             <img src="images/profile.jpg" alt="Anushil Adhikari on a hike" />
             <div>
-              <h2>Anushil Adhikari</h2>
-              <p>Software Engineer · Austin, TX</p>
+              <h2>Hi, I’m Anushil.</h2>
+              <p>Austin, Texas</p>
             </div>
           </div>
           <p>
-            At General Motors, I build automated tests for over-the-air vehicle updates. My tools turn a
-            night’s worth of vehicle logs into a list of failures engineers can investigate.
+            I’m a software engineer at General Motors. I build tools that turn release notes into
+            tests. Once QA approves the test plan, the tools run the tests in Jenkins. An AI agent
+            automatically pulls the logs and helps us tell a software bug from a broken test.
           </p>
           <p>
-            I also build tools to track my runs and publish videos. Away from my desk, I’m usually out on a
-            trail or teaching kids math and coding.
+            Before that, I helped automate support at BizArch and built a tool for Fannie Mae
+            analysts to search property records.
+          </p>
+          <p>
+            Outside of work, I love to travel, run, hike and play soccer ⚽. I also teach kids
+            math and coding.
+          </p>
+          <p>
+            I learn best by building things. Sometimes that’s <a href="#atlas">Atlas</a>, a dashboard for
+            my spending and my runs. Sometimes it’s a soccer ball that can reboot a laptop.
           </p>
           <div class="actions">
             <a class="primary" href="#projects">View projects</a><a href="#contact">Get in touch</a>
@@ -270,89 +279,77 @@
 
         <section id="projects" aria-label="Projects">
           <h2>Projects</h2>
-          <p>Three systems I’ve built and the failures I designed for.</p>
-          <details id="tailor" name="project">
-            <summary>
-              <b class="badge receipt">✓</b
-              ><span>Resume Tailor<small>Browser automation and verification</small></span>
-            </summary>
-            <article>
-              <p>
-                I built a job search tool that reads employer listings, filters them against saved criteria
-                and prepares applications for review.
-              </p>
-              <h3>Preventing duplicate applications</h3>
-              <p>
-                A browser can lose its connection after a form reaches the server. Retrying immediately risks
-                a duplicate. I keep uncertain submissions separate from confirmed ones and hold them for
-                review before another attempt.
-              </p>
-              <p>
-                I use simulated forms and saved job descriptions to test confirmation messages, duplicate
-                listings and changes to application forms without submitting anything live.
-              </p>
-              <small>Python · Playwright · FastAPI · pytest</small>
-            </article>
-          </details>
-          <details id="cutroom" name="project">
-            <summary>
-              <b class="badge film">▶</b
-              ><span>Cutroom<small>Video publishing and release management</small></span>
-            </summary>
-            <article>
-              <p>
-                I built one studio to review clips, schedule releases and compare how videos perform across
-                channels. Each brand has its own queue, media library and account connections.
-              </p>
-              <h3>What if an upload times out?</h3>
-              <p>
-                When a delivery fails, the studio checks for an existing upload before retrying. I also
-                separated preparing a video from publishing it, so I can review the destination, audience and
-                disclosure for each release.
-              </p>
-              <small>Python · YouTube Data API · YouTube Analytics</small>
-              <a class="inline" href="cutroom/index.html">Visit the public overview →</a>
-            </article>
-          </details>
+          <p>A personal dashboard, a job search tool and a digital closet.</p>
           <details id="atlas" name="project">
             <summary>
               <b class="badge peaks"
                 ><svg viewBox="0 0 30 30"><path d="m3 23 9-16 5 9 4-6 7 13zm10 0 4-7" /></svg></b
-              ><span>Atlas<small>Cloud integrations and data visualization</small></span>
+              ><span>Atlas<small>Finances, fitness and projects</small></span>
             </summary>
             <article>
               <p>
-                I wanted to see spending, investments and workouts in one place. I built a private dashboard
-                that runs in my Google account and combines read-only financial feeds with spreadsheet data.
+                I built Atlas to track my money, training and projects in one place. It pulls data from
+                eight financial accounts, Google Health, Hevy and GitHub. I can see where my money went
+                this month or compare my weekly mileage with how much sleep I got.
               </p>
-              <h3>Keeping the dashboard responsive</h3>
+              <a class="primary" href="https://anushiladhikari.com/atlas/" target="_blank" rel="noopener noreferrer"
+                >Try the Atlas demo <span aria-hidden="true">↗</span></a
+              >
+              <h3>One formula, different date ranges</h3>
               <p>
-                A full refresh can take a minute. I save a daily snapshot so switching pages and filtering
-                transactions reuse the same data. The dashboard shows when the snapshot was taken, flags
-                incomplete history and lets me request a fresh copy.
+                When I ask “How much did I spend last month?” Atlas checks for a saved formula.
+                It only calls DeepSeek if it needs a new one, then saves that formula for next time.
               </p>
               <p>
-                Planning changes stay in a preview until I review the affected cells and save them to the
-                sheet.
+                If I ask about October or September through March, Atlas just changes the dates
+                and runs the same formula in my browser. DeepSeek doesn’t need my transactions.
+                Reusing formulas cut API calls by about 80%.
               </p>
-              <div class="example">
-                <label for="period">Explore sample spending</label>
-                <select id="period">
-                  <option>March</option>
-                  <option>April</option>
-                  <option>May</option>
-                </select>
-                <output for="period">$640 in March</output>
-                <div class="expenses">
-                  <span>Food</span><meter aria-label="Food" min="0" max="500" value="360"></meter
-                  ><span>$360</span> <span>Travel</span
-                  ><meter aria-label="Travel" min="0" max="500" value="180"></meter><span>$180</span>
-                  <span>Other</span><meter aria-label="Other" min="0" max="500" value="100"></meter
-                  ><span>$100</span>
-                </div>
-                <small>One local snapshot · No requests when switching months</small>
-              </div>
-              <small>JavaScript · Google Apps Script · Sheets · Plaid</small>
+              <small>JavaScript · Google Apps Script · Plaid · OAuth 2.0 · OpenRouter</small>
+            </article>
+          </details>
+          <details id="roleflow" name="project">
+            <summary>
+              <b class="badge receipt">✓</b
+              ><span>RoleFlow<small>Job matching and recruiter search</small></span>
+            </summary>
+            <article>
+              <p>
+                I built RoleFlow to help people find jobs that fit their experience and figure out
+                who to contact. It collects openings from company career pages and LinkedIn, removes
+                duplicates and compares each job with the applicant’s résumé and preferences.
+                It processed about 50,000 listings for 30 beta testers.
+              </p>
+              <h3>Matching contacts to the role</h3>
+              <p>
+                RoleFlow searches the whole company for technical recruiters, wherever they’re based.
+                It uses the job title to look for likely hiring managers, like a data science manager
+                for a data analyst role. It then checks LinkedIn profiles to see who still works there.
+              </p>
+              <p>It found a likely contact for 60% of the roles searched, about 300 people in total.</p>
+              <small>Python · FastAPI · Playwright · SQLite · REST APIs</small>
+            </article>
+          </details>
+          <details id="outfitgenie" name="project">
+            <summary>
+              <b class="badge closet" aria-hidden="true"
+                ><svg viewBox="0 0 30 30"><path d="M12 9a3 3 0 1 1 3 3v2L3 21v2h24v-2l-12-7" /></svg></b
+              ><span>OutfitGenie<small>Outfits from clothes you own</small></span>
+            </summary>
+            <article>
+              <p>
+                I built OutfitGenie to answer “What should I wear today?” It suggests three outfits
+                from your own closet based on the weather and your style. More than 350 people have
+                used it to generate over 5,000 recommendations.
+              </p>
+              <h3>From one photo to a digital closet</h3>
+              <p>
+                Upload a photo of yourself in a jacket, a shirt and jeans. I use OpenAI Vision to
+                identify each piece and save its color and description separately. That lets the app
+                pair the jacket with pants from a different photo. It also uses your feedback on past
+                outfits to guide future suggestions.
+              </p>
+              <small>Python · Flask · SQLAlchemy · OpenAI Vision</small>
             </article>
           </details>
         </section>
@@ -366,19 +363,21 @@
             </summary>
             <div class="job">
               <p>
-                In Austin, I build Python and Robot Framework tests for over-the-air vehicle updates.
-                Connecting them to Git and Jenkins helped shorten regression cycles by about 35%.
+                I designed and built a LangGraph workflow that helped our team automate over 90% of
+                our release tests, up from 15%. That freed up time to support a second testing framework.
               </p>
               <ul class="impact">
-                <li>Verified cellular and Wi-Fi switching with packet captures.</li>
-                <li>Automated Android log collection and exported device state as JSON for debugging.</li>
                 <li>
-                  Validated a Jenkins job that checks GitHub for new builds before reserving test hardware.
+                  Agents read release notes and select relevant tests, cutting manual planning time by
+                  about 60%. For gaps, one agent writes a test plan and another builds the test in
+                  Python and Robot Framework.
                 </li>
                 <li>
-                  Filtered timestamps and view settings out of XML so reviewers can see changes to test logic.
+                  Once QA approves the test plan, agents run the tests in Jenkins through MCP. A model trained on
+                  internal docs and logs helps distinguish software bugs from faulty tests, saving an
+                  estimated 20 minutes per investigation.
                 </li>
-                <li>Built failure reports from native Robot Framework results.</li>
+                <li>The workflow caught bugs before release and found two already in production.</li>
               </ul>
             </div>
           </details>
@@ -389,8 +388,13 @@
             </summary>
             <div class="job">
               <p>
-                I built a retrieval pipeline that processed over 100 support cases per run from Amazon S3. I
-                used FAISS to find relevant material and caching to cut redundant model and tool calls by 60%.
+                I built a shared Redis cache so AI agents could reuse earlier results. That cut repeated
+                model and tool calls by about 60%.
+              </p>
+              <p>
+                I also helped build an hourly AWS Lambda workflow that reads CSV files from Amazon S3
+                to create, route and summarize over 500 support cases per run. I added automatic retries
+                for failed steps.
               </p>
             </div>
           </details>
@@ -401,9 +405,12 @@
             </summary>
             <div class="job">
               <p>
-                I built a property analytics dashboard in Angular and TypeScript. Live PostgreSQL queries cut
-                analysis time by 30%. I also integrated Karate and JUnit tests into the Gradle build for
-                Spring Boot services.
+                I built an Angular and TypeScript dashboard for searching property records. Live data
+                from PostgreSQL helped analysts cut analysis time by 30%.
+              </p>
+              <p>
+                I added Karate and JUnit tests for Spring Boot services to the Gradle pipeline, cutting
+                regression testing time by about 40%.
               </p>
             </div>
           </details>
@@ -443,8 +450,8 @@
             </summary>
             <div class="job">
               <p>
-                I built SQL pricing models using internal data pipelines. The forecasts improved in accuracy
-                by 15%.
+                I built SQL pricing models and integrated them into Uber’s data pipelines. Forecast
+                accuracy improved by 15%, contributing to a 10% increase in pricing margins.
               </p>
             </div>
           </details>
@@ -455,25 +462,25 @@
           <h3 data-topic="testing">Test automation</h3>
           <p>Python, Robot Framework, Playwright, pytest, Karate, JUnit</p>
           <h3 data-topic="cloud">Cloud and delivery</h3>
-          <p>AWS, Azure, Linux, Jenkins, GitHub Actions, Docker, Kubernetes</p>
+          <p>AWS (Lambda, S3, EC2), Docker, Jenkins, Git, GitHub Actions</p>
           <h3 data-topic="frontend">Frontend</h3>
           <p>TypeScript, JavaScript, HTML, CSS, Angular, React</p>
           <h3 data-topic="backend">Backend</h3>
-          <p>Python, Node.js, Java, Spring Boot, Flask, FastAPI</p>
+          <p>Python, Java, Spring Boot, Flask, FastAPI, REST APIs</p>
           <h3 data-topic="databases">Databases</h3>
-          <p>SQL, PostgreSQL, MySQL, MongoDB</p>
-          <h3 data-topic="data">Data and ML</h3>
-          <p>Spark, FAISS, scikit-learn</p>
+          <p>SQL, PostgreSQL, Redis, SQLite</p>
+          <h3 data-topic="data">AI and data</h3>
+          <p>LangGraph, MCP, DeepSeek, OpenRouter, Spark</p>
           <a class="inline" href="#work">See where I’ve used them →</a>
         </section>
 
         <section id="education" aria-label="Education">
           <h2>Education</h2>
           <h3>George Mason University</h3>
-          <p>B.S. in Computer Science · GPA 3.8<br />Fairfax, Virginia · December 2025</p>
+          <p>B.S. in Computer Science<br />Fairfax, Virginia · December 2025</p>
           <h3>Certifications</h3>
           <p>AWS Certified Solutions Architect – Associate</p>
-          <p>AWS Certified Cloud Practitioner<br /><small>January 2024 – January 2027</small></p>
+          <p>AWS Certified Cloud Practitioner</p>
           <a class="inline" href="port.pdf" target="_blank" rel="noopener">Open résumé ↗</a>
         </section>
 
