@@ -17,7 +17,7 @@ Check the new portfolio tabs and links on mobile and with a keyboard.
 ## Recent commits
 
 <!-- recent:start -->
-- [94b4c8e](https://github.com/anushil7a/portfilio-website/commit/94b4c8e538e6141916dbc9f67f1f04f509a663ec) Maintain a short project handoff and refresh recent commits on main
-- [6b368b2](https://github.com/anushil7a/portfilio-website/commit/6b368b2df600be97f5bac81a6f196e85818c5c1b) Summarize completed work and next checks in STATUS.md
-- [7a5edb2](https://github.com/anushil7a/portfilio-website/commit/7a5edb2cc0a63a091a6ee128ddd2072115ac569d) Add public Cutroom overview, privacy policy and terms
+- [e1cc85d](https://github.com/anushil7a/portfilio-website/commit/e1cc85dd3e1a71e32fb17599d8e69549906314d3) Merge pull request #2 from anushil7a/demo/atlas
+- [f057766](https://github.com/anushil7a/portfilio-website/commit/f0577664c2135a482ebcd9dfa892fc7bd6ed0c0a) Link to the interactive Atlas demo from Projects
+- [5068c0a](https://github.com/anushil7a/portfilio-website/commit/5068c0a5fd19df55161b5463af0c72433bc7a06c) Add standalone Atlas dashboard demo with fictional data
 <!-- recent:end -->
