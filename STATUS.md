@@ -6,6 +6,7 @@ Check the new portfolio tabs and links on mobile and with a keyboard.
 
 ## Progress
 
+- [x] Added the standalone [Atlas demo](atlas/index.html) with fictional data and checked navigation, mobile layouts and budget edits offline.
 - [x] Rebuilt the portfolio around a tabbed layout.
 - [x] Updated the résumé links and OutfitGenie video.
 - [x] Published the Cutroom overview, privacy policy and terms.
