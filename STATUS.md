@@ -18,7 +18,7 @@ Confirm contact form delivery and the LinkedIn profile on the public portfolio.
 ## Recent commits
 
 <!-- recent:start -->
-- [e1cc85d](https://github.com/anushil7a/portfilio-website/commit/e1cc85dd3e1a71e32fb17599d8e69549906314d3) Merge pull request #2 from anushil7a/demo/atlas
-- [f057766](https://github.com/anushil7a/portfilio-website/commit/f0577664c2135a482ebcd9dfa892fc7bd6ed0c0a) Link to the interactive Atlas demo from Projects
-- [5068c0a](https://github.com/anushil7a/portfilio-website/commit/5068c0a5fd19df55161b5463af0c72433bc7a06c) Add standalone Atlas dashboard demo with fictional data
+- [f7381ec](https://github.com/anushil7a/portfilio-website/commit/f7381ec89f5ad287e7b84a80700dd5ca8162b1c0) Merge pull request #3 from anushil7a/redesign/mac-desktop
+- [0eaee1f](https://github.com/anushil7a/portfilio-website/commit/0eaee1f0abfaef24c815f6f5730e59374724b035) Integrate the published Atlas dashboard with the Mac portfolio
+- [76a8f75](https://github.com/anushil7a/portfilio-website/commit/76a8f75d975a7a5d819ab6cefbc794d76f3315b1) Refresh the portfolio, feature RoleFlow and OutfitGenie, and keep only the Atlas demo link
 <!-- recent:end -->
