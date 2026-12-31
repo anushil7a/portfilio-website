@@ -350,6 +350,7 @@ html:not(.js) .tabs__head { display: none; }
 html:not(.js) .panel + .panel { border-top: 1px solid var(--line-soft); }
 
 .panel__head { margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.panel__head .link-arrow { margin-top: 0.85rem; }
 
 .panel__title {
   margin-top: 0.85rem;
