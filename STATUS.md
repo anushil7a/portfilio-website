@@ -17,7 +17,7 @@ The portfolio is live and all planned checks are complete.
 ## Recent commits
 
 <!-- recent:start -->
+- [c186bbe](https://github.com/anushil7a/portfilio-website/commit/c186bbe8bb49959d56124146d92c12a28b2f3878) Mark the live contact form and LinkedIn link checks complete
 - [f7381ec](https://github.com/anushil7a/portfilio-website/commit/f7381ec89f5ad287e7b84a80700dd5ca8162b1c0) Merge pull request #3 from anushil7a/redesign/mac-desktop
 - [0eaee1f](https://github.com/anushil7a/portfilio-website/commit/0eaee1f0abfaef24c815f6f5730e59374724b035) Integrate the published Atlas dashboard with the Mac portfolio
-- [76a8f75](https://github.com/anushil7a/portfilio-website/commit/76a8f75d975a7a5d819ab6cefbc794d76f3315b1) Refresh the portfolio, feature RoleFlow and OutfitGenie, and keep only the Atlas demo link
 <!-- recent:end -->
